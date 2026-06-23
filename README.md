@@ -1,126 +1,124 @@
-# Test-Automation-Framework
+# 基于 Pytest + Requests 的接口自动化测试框架
 
-不少录友感觉 冲大厂的开发岗会比较难，但又想去大厂工作。
+在原接口自动化测试框架基础上，围绕**安全性、可维护性、多环境、并发执行、CI/CD** 进行二次优化。
 
-测开是一个选择，大厂测开的薪资和 开发基本是差不太多。
+## 技术栈
 
-又有录友问：那测开好还是开发好？
+- **Python 3.12** + **Pytest** 测试框架
+- **YAML** 数据驱动测试
+- **Requests** HTTP 请求
+- **Allure** 测试报告
+- **Flask** Mock 服务
+- **GitHub Actions** CI/CD
 
-我相信如果有能力冲 开发的录友 就不会问这个问题了吧。
+## 项目结构
 
-我只能说，如果自己能力或者学历不太行，想去大厂，测开相对来说 门槛低很多。
+```
+├── base/              基础层 — 请求执行、YAML 解析、白名单函数调用
+├── common/            公共层 — HTTP 请求、断言、数据隔离、数据库连接
+├── conf/              配置层 — 多环境配置、全局设置
+├── testcase/          测试用例 — YAML 数据驱动的接口测试
+├── mock_server/       Flask Mock API 服务
+├── data/              测试数据 (YAML/CSV/JSON)
+├── report/            测试报告 + extract 隔离文件
+├── docs/              优化记录 + 面试 Q&A
+├── run.py             测试入口
+├── conftest.py        全局 Fixture
+└── pytest.ini         Pytest 配置
+```
 
-之前星球里就有不少录友冲测开，在项目方向都是用开发岗的项目，来面试的。
+## 原框架存在的问题
 
-这次[知识星球](https://www.programmercarl.com/other/kstar.html)里给大家提供了专门准对测开的项目，**带大家从零开始手撸一个基于 Pytest 的自动化测试框架**。
+| # | 问题 | 影响 |
+|---|------|------|
+| 1 | 部分请求方法返回类型不一致 | get/post 返回 dict，run_main 返回 Response |
+| 2 | 业务场景执行方法循环提前 return | 多步骤场景只执行第一步 |
+| 3 | 动态参数解析使用 `eval()` | 任意代码执行风险 |
+| 4 | `apiutil.py` 与 `apiutil_business.py` 重复代码 | 维护成本高 |
+| 5 | `extract.yaml` 全局共享 | xdist 并发执行数据串扰 |
+| 6 | 环境配置硬编码 | 不便于多环境切换 |
 
-![image](https://file1.kamacoder.com/i/web/2025-08-18_12-47-24.jpg)
+## 优化点总览
 
-项目在星球里已经发布了三个月了，不少星球录友已经用了这个项目。
+| 优化项 | 说明 |
+|--------|------|
+| **安全修复** | `eval()` → `ast.literal_eval()` + 函数白名单；裸 `except:` → 具体异常 |
+| **代码去重** | 合并 apiutil，统一 `RequestBase`，新增 `specification_yaml_scenario()` |
+| **多环境** | `config.ini` 分区 [dev]/[staging]/[prod] + `TEST_ENV` 环境变量 |
+| **并发隔离** | Worker 级 `extract_{gw}.yaml` 文件，解决 xdist 数据串扰 |
+| **pytest 配置** | `strict-markers`、`xfail_strict`、marker 体系 |
+| **CI/CD** | GitHub Actions 自动启动 mock server + 执行测试 |
 
-这三个月期间，我们有陆续完善这个项目，这才正式在公众号发公布。
+## 快速开始
 
-本项目是使用python语言开发。
+### 1. 安装依赖
 
-也有录友会想，我转冲测开 是不是还要学习一下python？
+```bash
+uv sync
+cd mock_server/api_server && uv sync && cd ../..
+```
 
-其实python很简单， 如果有C++或者Java基础，python的语法知识 两三天也就学的差不多了。
+### 2. 启动 Mock Server
 
-测试框架通常与具体公司的业务密切相关，本项目专栏将重点介绍通用的框架设计思路和技术实现，帮助你掌握构建测试框架的核心原理和方法。
+```bash
+cd mock_server/api_server
+uv run flask --app base.flask_service:api run --host 127.0.0.1 --port 8787
+```
 
-## 一、接口测试的本质：功能测试的一部分
+### 3. 运行测试
 
-很多初学者在听到“接口测试”时，可能会感到困惑，认为这是一个完全独立于功能测试之外的测试类型。
+```bash
+# 全量测试
+uv run pytest -s -v
 
-实际上，接口测试的本质仍然是功能测试。它只是将测试的对象从用户界面转移到了应用程序接口（API）上。
+# 并发执行（跳过有数据依赖的用例）
+uv run pytest -n 2 -m "not serial" -s -v
 
-换句话说，我们不再需要通过UI与系统交互，而是直接通过接口发送请求、接收响应，并验证响应结果是否符合预期。
+# 按标记分组执行
+uv run pytest -m "smoke" -s -v
+```
 
-## 二、从接口文档入手：测试用例的设计与实现
+### 4. 切换环境
 
-接口测试的第一步，从来都是获取接口文档。一个完整的接口文档通常包含以下几部分信息：
+```bash
+# Windows PowerShell
+$env:TEST_ENV="staging"
+uv run pytest -s -v
 
-* 接口名称
-* 接口地址
-* 请求方法（GET, POST, PUT, DELETE等）
-* 请求头信息
-* 请求参数（必选参数与可选参数）
-* 返回值及其数据结构
+# Linux/Mac
+TEST_ENV=staging uv run pytest -s -v
+```
 
-测试用例的设计围绕着如何验证接口的功能展开。我们通常会从以下几个方面入手：
+### 5. 生成 Allure 报告
 
-1、 单接口测试：验证某一个接口在不同参数组合下的行为是否符合预期。测试点包括：
+```bash
+uv run python run.py
+```
 
-* **正向测试**：使用正确的参数进行请求，验证返回值是否符合预期。
-* **反向测试**：使用错误或异常参数进行请求，验证接口是否能正确处理异常情况。
-* **边界测试**：例如对于要求固定长度的参数（如身份证号），测试其在不同长度下的响应情况。
+## 并发执行说明
 
-2. 业务逻辑测试：验证多个接口之间的协同工作。
+框架通过 **worker 级 extract 文件隔离** 支持 pytest-xdist 并发执行：
 
-例如，商品下单流程涉及多个接口，如库存检查、订单创建、支付确认等。这些接口之间存在依赖关系，测试时需要保证每个步骤的返回值都正确传递给下一个接口。
+- 每个 worker 生成独立的 `report/extract/extract_{gw}.yaml`
+- 标记 `@pytest.mark.serial` 的测试类（存在跨用例数据依赖）在并发时跳过
+- 使用 `-m "not serial"` 过滤后执行无依赖用例
 
-## 三、接口调试与自动化：从Postman到持续集成
+## 项目亮点
 
-在正式编写自动化测试脚本之前，手动调试接口是不可或缺的一步。
+1. **安全性**：去掉 `eval()`，改成安全解析和函数白名单
+2. **可维护性**：合并重复工具类，统一 `RequestBase`
+3. **数据驱动**：YAML 管理接口用例，测试数据和代码分离
+4. **并发稳定性**：worker 级 extract 文件隔离
+5. **工程化**：多环境、marker 分组、GitHub Actions 自动执行
 
-工具如Postman、JMeter等可以帮助我们快速验证接口的功能。
+## 后续优化方向
 
-通过这些工具，我们可以确认接口是否正常工作，参数是否正确传递，以及返回值是否符合预期。
+- 连接池化（MySQL/ClickHouse 连接复用）
+- 结构化日志（Trace ID 贯穿请求生命周期）
+- 失败重试机制（pytest-rerunfailures）
+- 自定义异常体系
 
-自动化测试的实现通常是将手动测试的步骤脚本化，并在代码中实现。
+## 相关文档
 
-例如，使用Python的requests库，我们可以轻松地编写自动化测试脚本，并将这些脚本集成到持续集成（CI）系统中，如Jenkins、GitLab CI等。
-
-通过CI，我们可以设定每日定时执行测试，并将测试结果推送到团队的沟通工具（如钉钉、Slack）中，确保所有成员都能及时了解到项目的健康状态。
-
-## 项目专栏
-
-接口测试是软件测试的一个重要组成部分，也是确保系统稳定性与可靠性的重要手段。
-
-我们将深入探讨如何通过代码实现接口测试的自动化，并逐步搭建一个完善的接口测试框架，帮助你在项目中更高效地进行测试工作。
-
-项目专栏在「简历写法」 下给大家列出来，指出项目在简历上应该突出什么：
-
-![image](https://file1.kamacoder.com/i/web/2025-08-18_12-48-26.jpg)
-
-
-在给出具体的简历写法：
-
-![image](https://file1.kamacoder.com/i/web/2025-08-18_12-48-54.jpg)
-
-这种测试框架的项目，已经要凸显出 性能优化的点：
-
-![image](https://file1.kamacoder.com/i/web/2025-08-18_12-49-21.jpg)
-
-环境配置，很多录友做项目，配置环境，第一步就卡助了，专栏给出详细的操作步骤：
-
-![image](https://file1.kamacoder.com/i/web/2025-08-18_12-49-44.jpg)
-
-项目代码看不懂怎么办？
-
-专栏有专门一个章节，帮助大家 梳理项目代码的逻辑，各个模块的数据流如下：
-
-![image](https://file1.kamacoder.com/i/web/2025-08-18_12-50-07.jpg)
-
-做完该项目，面试中大概率会有哪些面试问题，以及如何回答，也列出好了：
-
-![image](https://file1.kamacoder.com/i/web/2025-08-18_12-50-31.jpg)
-
-**专栏中的项目面试题都掌握的话，这个项目在面试中基本没问题**。
-
-当然项目专栏会对本项目代码做详细的讲解：
-
-![image](https://file1.kamacoder.com/i/web/2025-08-18_12-50-55.jpg)
-
-![image](https://file1.kamacoder.com/i/web/2025-08-18_12-51-17.jpg)
-
-![image](https://file1.kamacoder.com/i/web/2025-08-18_12-51-40.jpg)
-
-最后如果大家想把这个项目做的更有深度，项目专栏最后一栏【项目优化】给大家指明 可以继续优化的点：
-
-![image](https://file1.kamacoder.com/i/web/2025-08-18_12-52-04.jpg)
-
-## 获取本项目专栏
-
-**本文档仅为星球内部专享，大家可以加入[知识星球](https://www.programmercarl.com/other/kstar.html)里获取，在星球置顶一**。
-
+- [优化记录](docs/OPTIMIZATION_NOTES.md)
+- [面试 Q&A](docs/INTERVIEW_QA.md)
