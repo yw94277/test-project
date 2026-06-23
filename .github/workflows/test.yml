@@ -1,0 +1,54 @@
+name: API Automation Tests
+
+on:
+  push:
+    branches: [main, feature/**]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:  # 允许手动触发
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        python-version: ["3.12"]
+
+    env:
+      TEST_ENV: dev
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          uv sync
+          cd mock_server/api_server
+          uv sync
+
+      - name: Start mock server
+        run: |
+          cd mock_server/api_server
+          uv run flask --app base.flask_service:api run --host 127.0.0.1 --port 8787 &
+          sleep 3
+          curl -s http://127.0.0.1:8787/index
+
+      - name: Run tests
+        run: uv run pytest -s -v --tb=short --junitxml=report/junit.xml
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            report/junit.xml
+            report/extract/
