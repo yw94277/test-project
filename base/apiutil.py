@@ -11,6 +11,7 @@ from common.debugtalk import DebugTalk, ALLOWED_FUNCTIONS
 from common.readyaml import get_testcase_yaml, ReadYamlData
 from common.recordlog import logs
 from common.sendrequest import SendRequest
+from conf.environments import EnvironmentManager
 from conf.operationConfig import OperationConfig
 from conf.setting import FILE_PATH
 
@@ -78,7 +79,7 @@ class RequestBase:
         params_type = ['params', 'data', 'json']
         cookie = None
         try:
-            base_url = self.conf.get_section_for_data('api_envi', 'host')
+            base_url = EnvironmentManager.get_current().api_host
             url = base_url + case_info["baseInfo"]["url"]
             allure.attach(url, f'接口地址：{url}')
             api_name = case_info["baseInfo"]["api_name"]
@@ -145,7 +146,7 @@ class RequestBase:
         """
         try:
             params_type = ['data', 'json', 'params']
-            url_host = self.conf.get_section_for_data('api_envi', 'host')
+            url_host = EnvironmentManager.get_current().api_host
             api_name = base_info['api_name']
             allure.attach(api_name, f'接口名称：{api_name}', allure.attachment_type.TEXT)
             url = url_host + base_info['url']
