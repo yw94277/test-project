@@ -1,3 +1,4 @@
+import ast
 import json
 import re
 from json.decoder import JSONDecodeError
@@ -6,7 +7,7 @@ import allure
 import jsonpath
 
 from common.assertions import Assertions
-from common.debugtalk import DebugTalk
+from common.debugtalk import DebugTalk, ALLOWED_FUNCTIONS
 from common.readyaml import get_testcase_yaml, ReadYamlData
 from common.recordlog import logs
 from common.sendrequest import SendRequest
@@ -38,6 +39,10 @@ class RequestBase:
                 # 取出函数里面的参数
                 func_params = ref_all_params[ref_all_params.index("(") + 1:ref_all_params.index(")")]
                 # 传入替换的参数获取对应的值,类的反射----getattr,setattr,del....
+                # 安全检查：只允许调用白名单中的函数
+                if func_name not in ALLOWED_FUNCTIONS:
+                    logs.error(f'YAML 中调用了未授权的函数: {func_name}')
+                    raise ValueError(f'函数 "{func_name}" 不在白名单中，禁止在 YAML 中调用')
                 extract_data = getattr(DebugTalk(), func_name)(*func_params.split(',') if func_params else "")
 
                 if extract_data and isinstance(extract_data, list):
@@ -70,16 +75,21 @@ class RequestBase:
             allure.attach(api_name, f'请求方法：{method}', allure.attachment_type.TEXT)
             header = self.replace_load(base_info['header'])
             allure.attach(api_name, f'请求头：{header}', allure.attachment_type.TEXT)
-            # 处理cookie
+            # 处理cookie（使用 ast.literal_eval 替代 eval，安全解析 Python 字面量）
             cookie = None
             if base_info.get('cookies') is not None:
-                cookie = eval(self.replace_load(base_info['cookies']))
+                cookie_str = self.replace_load(base_info['cookies'])
+                try:
+                    cookie = ast.literal_eval(cookie_str) if isinstance(cookie_str, str) else cookie_str
+                except (ValueError, SyntaxError):
+                    logs.error(f'Cookie 解析失败，格式不正确: {cookie_str}')
+                    raise
             case_name = test_case.pop('case_name')
             allure.attach(api_name, f'测试用例名称：{case_name}', allure.attachment_type.TEXT)
-            # 处理断言
+            # 处理断言（使用 ast.literal_eval 替代 eval，安全解析 Python 字面量）
             val = self.replace_load(test_case.get('validation'))
             test_case['validation'] = val
-            validation = eval(test_case.pop('validation'))
+            validation = ast.literal_eval(test_case.pop('validation'))
             # 处理参数提取
             extract = test_case.pop('extract', None)
             extract_list = test_case.pop('extract_list', None)
@@ -182,8 +192,8 @@ class RequestBase:
                         extract_date = {key: "未提取到数据，该接口返回结果可能为空"}
                     logs.info('json提取到参数：%s' % extract_date)
                     self.read.write_yaml_data(extract_date)
-        except:
-            logs.error('接口返回值提取异常，请检查yaml文件extract_list表达式是否正确！')
+        except (jsonpath.JSONPathError, JSONDecodeError, re.error, KeyError, TypeError, AttributeError) as e:
+            logs.error(f'接口返回值提取异常: {e}，请检查yaml文件extract_list表达式是否正确！')
 
 
 if __name__ == '__main__':

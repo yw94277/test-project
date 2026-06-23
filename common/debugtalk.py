@@ -14,6 +14,21 @@ from common.readyaml import ReadYamlData
 import csv
 
 
+# 白名单：只允许 YAML 中调用的函数，防止任意代码执行
+ALLOWED_FUNCTIONS = {
+    'get_extract_data', 'get_extract_order_data',
+    'md5_encryption', 'sha1_encryption', 'base64_encryption',
+    'timestamp', 'timestamp_thirteen',
+    'start_time', 'end_time', 'start_forward_time', 'start_after_time',
+    'end_year_time', 'today_zero_tenstamp', 'today_zero_stamp',
+    'specified_zero_tamp', 'specified_end_tamp', 'today_end_stamp',
+    'month_start_time', 'month_end_time', 'month_first_time',
+    'fenceAlarm_alarmType_random', 'fatigueAlarm_alarmType_random',
+    'jurisdictionAlarm_random', 'vehicle_random',
+    'read_csv_data', 'get_baseurl',
+}
+
+
 class DebugTalk:
 
     def __init__(self):

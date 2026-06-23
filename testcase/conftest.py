@@ -30,7 +30,7 @@ def system_login():
         RequestBase().specification_yaml(api_info[0][0], api_info[0][1])
     except Exception as e:
         logs.error(f'登录接口出现异常，导致后续接口无法继续运行，请检查程序！，{e}')
-        exit()
+        pytest.exit('登录接口异常，测试会话终止')
 
 
 @pytest.fixture(scope='session', autouse=True)

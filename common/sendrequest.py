@@ -24,7 +24,7 @@ class SendRequest:
         :param url: 接口地址
         :param data: 请求参数
         :param header: 请求头
-        :return:
+        :return: requests.Response 对象，与 run_main 返回类型保持一致
         """
         requests.packages.urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
         try:
@@ -32,66 +32,28 @@ class SendRequest:
                 response = requests.get(url, headers=header, cookies=self.cookie, verify=False)
             else:
                 response = requests.get(url, data, headers=header, cookies=self.cookie, verify=False)
+            return response
         except requests.RequestException as e:
             logs.error(e)
             return None
-        except Exception as e:
-            logs.error(e)
-            return None
-        # 响应时间/毫秒
-        res_ms = response.elapsed.microseconds / 1000
-        # 响应时间/秒
-        res_second = response.elapsed.total_seconds()
-        response_dict = dict()
-
-        # 接口响应状态码
-        response_dict['code'] = response.status_code
-        # 接口响应文本
-        response_dict['text'] = response.text
-        try:
-            response_dict['body'] = response.json().get('body')
-        except Exception:
-            response_dict['body'] = ''
-        response_dict['res_ms'] = res_ms
-        response_dict['res_second'] = res_second
-        return response_dict
 
     def post(self, url, data, header):
         """
         :param url:
         :param data: verify=False忽略SSL证书验证
         :param header:
-        :return:
+        :return: requests.Response 对象，与 run_main 返回类型保持一致
         """
-        # 控制台输出InsecureRequestWarning错误
         requests.packages.urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
         try:
             if data is None:
                 response = requests.post(url, header, cookies=self.cookie, verify=False)
             else:
                 response = requests.post(url, data, headers=header, cookies=self.cookie, verify=False)
+            return response
         except requests.RequestException as e:
             logs.error(e)
             return None
-        except Exception as e:
-            logs.error(e)
-            return None
-        # 响应时间/毫秒
-        res_ms = response.elapsed.microseconds / 1000
-        # 响应时间/秒
-        res_second = response.elapsed.total_seconds()
-        response_dict = dict()
-        # 接口响应状态码
-        response_dict['code'] = response.status_code
-        # 接口响应文本
-        response_dict['text'] = response.text
-        try:
-            response_dict['body'] = response.json().get('body')
-        except Exception:
-            response_dict['body'] = ''
-        response_dict['res_ms'] = res_ms
-        response_dict['res_second'] = res_second
-        return response_dict
 
     def send_request(self, **kwargs):
 

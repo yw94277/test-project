@@ -1,0 +1,582 @@
+INFO - 2026-06-23 19:38:24,991 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：用户登录
+INFO - 2026-06-23 19:38:24,992 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/login
+INFO - 2026-06-23 19:38:24,992 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：post
+INFO - 2026-06-23 19:38:24,992 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：用户名和密码正确登录验证
+INFO - 2026-06-23 19:38:24,992 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:38:24,992 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:24,992 - sendrequest.py:144 -[sendrequest:run_main] - 请求参数：{'data': {'user_name': 'test01', 'passwd': 'admin123'}}
+INFO - 2026-06-23 19:38:24,999 - sendrequest.py:107 -[sendrequest:send_request] - cookie：{'Cookie': {'access_token_cookie': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc4MjIxNDcwNCwianRpIjoiZWNlODAxMDQtNmY0MS00ODc2LWJjZGEtYzUzNDU5NzY1MjIzIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6ImV4YW1wbGVfdXNlciIsIm5iZiI6MTc4MjIxNDcwNCwiY3NyZiI6IjY4ZjlhOWRlLTJkNzUtNDY5ZC1hYWVhLTQ1ZTgxYzQ2Y2RjNyIsImV4cCI6MTc4MjIxNTYwNH0.1ku6nnN1ZEinsjky93i9HGMgYNFAyzzsZVI6UErc178', 'csrf_access_token': '68f9a9de-2d75-469d-aaea-45e81c46cdc7'}}
+INFO - 2026-06-23 19:38:24,999 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"error_code":null,"msg":"\u767b\u5f55\u6210\u529f","msg_code":200,"orgId":"6140913758128971280","token":"b2B501f3DEDC0DCd61CC86a4357C3","userId":"9587679184472744266"}
+
+INFO - 2026-06-23 19:38:25,000 - apiutil.py:154 -[apiutil:extract_data] - 提取接口的返回值：
+INFO - 2026-06-23 19:38:25,000 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'error_code': 'none'}}, {'eq': {'msg': '登录成功'}}]
+INFO - 2026-06-23 19:38:25,000 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【None】,实际结果【[None]】
+INFO - 2026-06-23 19:38:25,001 - assertions.py:68 -[assertions:equal_assert] - 相等断言成功：接口实际结果：{'msg': '登录成功'}，等于预期结果：{'msg': '登录成功'}
+INFO - 2026-06-23 19:38:25,001 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,001 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,011 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：商品列表
+INFO - 2026-06-23 19:38:25,011 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/goodsList
+INFO - 2026-06-23 19:38:25,011 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：Get
+INFO - 2026-06-23 19:38:25,011 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：获取商品列表
+INFO - 2026-06-23 19:38:25,011 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'token': 'b2B501f3DEDC0DCd61CC86a4357C3'}
+INFO - 2026-06-23 19:38:25,011 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,011 - sendrequest.py:150 -[sendrequest:run_main] - 请求参数：{'params': {'msgType': 'getHandsetListOfCust', 'page': 1, 'size': 20}}
+INFO - 2026-06-23 19:38:25,030 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"api_info":"today:21 max:10000 all[90=21+33+36];expires:2030-12-31","cache":0,"error_code":"0000","goodsList":[{"goodsId":"18382788819","goods_count":"233","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/bcf848aa71c6389607ae7a84b70f1543.jpeg","goods_name":"\u30102\u4ef6\u5957\u3011\u5957\u88c5\u79cb\u51ac\u65b0\u6b3e\u4eff\u736d\u5154\u6bdb\u9489\u73e0\u76ae\u8349\u6bdb\u6bdb\u77ed\u5916\u5957\u52a0\u539a\u5927\u8863\u5973\u88c5","original_price":"","unit_price":"\uffe599.00"},{"goodsId":"33809635011","goods_count":"521","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/176019babfdecffa1d9f98f40b7e99b4.jpeg","goods_name":"\u597d\u5947\u5c0f\u68ee\u6797\u5fc3\u94bb\u88c5\u7eb8\u5c3f\u88e4M22\u62c9\u62c9\u88e4L18/XL14\u8d85\u8584\u900f\u6c14\u88e4\u578b\u5c3f\u4e0d\u6e7f 1\u4ef6\u88c5","original_price":"","unit_price":"\uffe5108.00"},{"goodsId":"56996760797","goods_count":"1181","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/efb5db42397550bffd3211ca6f197498.jpeg","goods_name":"\u51bb\u5e72\u9e21\u5c0f\u80f8\u6574\u5757\u589e\u80a5\u8425\u517b\u53d1\u816e\u72d7\u72d7\u96f6\u98df\u65b0\u624b\u517b\u732b\u96f6\u98df\u5e7c\u732b\u96f6\u98df100g","original_price":"","unit_price":"\uffe517.80"},{"goodsId":"82193785267","goods_count":"3000+","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/efb5db42397550bffd3211ca6f197498.jpeg","goods_name":"\u3010\u81ea\u8425\u3011ISB\u4f0a\u73ca\u5a1c\u610f\u5927\u5229\u6c34\u679c\u7cfb\u5217\u5ba0\u7269\u72ac\u732b\u6c90\u6d74\u9732\u9664\u81ed\u9999\u6ce2\u62a4\u6bdb\u7d20","original_price":"","unit_price":"\uffe5650.00"},{"goodsId":"74190550836","goods_count":"1000+","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/efb5db42397550bffd3211ca6f197498.jpeg","goods_name":"\u3010\u65b0\u54c1\u96f60CM\u5d4c\u5165\u5f0f\u3011\u6d77\u5c14\u7535\u51b0\u7bb1410L\u5bb6\u7528\u6cd5\u5f0f\u56db\u95e8\u591a\u95e8\u5b98\u65b9\u6b63\u54c1","original_price":"","unit_price":"\uffe55746.00"}],"reason":"","request_id":"request_id","secache":"c98b29872e8a4b28859db207944ba817","secache_date":"2026-06-23 19:37:24","secache_time":1782214644000,"translate_language":"zh-CN"}
+
+INFO - 2026-06-23 19:38:25,031 - apiutil_business.py:198 -[apiutil_business:extract_data_list] - json提取到参数：{'goodsIds': ['18382788819', '33809635011', '56996760797', '82193785267', '74190550836']}
+INFO - 2026-06-23 19:38:25,031 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'error_code': '0000'}}]
+INFO - 2026-06-23 19:38:25,031 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【0000】,实际结果【0000】
+INFO - 2026-06-23 19:38:25,031 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,032 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,032 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,041 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：商品详情
+INFO - 2026-06-23 19:38:25,041 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/productDetail
+INFO - 2026-06-23 19:38:25,041 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：post
+INFO - 2026-06-23 19:38:25,041 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：获取商品详情
+INFO - 2026-06-23 19:38:25,041 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/json;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,042 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,042 - sendrequest.py:147 -[sendrequest:run_main] - 请求参数：{'json': {'pro_id': '18382788819', 'page': 1, 'size': 20}}
+INFO - 2026-06-23 19:38:25,045 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"api_info":"today:21 max:10000 all[90=21+33+36];expires:2030-12-31","api_type":"pinduoduo","cache":0,"call_args":{"num_iid":"1620002566"},"client_ip":"106.6.39.223","error":"","error_code":"0000","execution_time":"0.437","goodsId":"18382788819","item":{"AmountOnSale":3188,"CategoryId":8484,"Coupon":null,"Delivery":{"From":null,"Info":null,"MarkInfo":null,"Postage":"\u5feb\u9012 \u514d\u8fd0\u8d39","To":null,"extras":null},"DescUrl":null,"Detail":"<img src=\"https://img.pddpic.com/mms-material-img/2022-09-18/3f89d470-1af8-4dee-b529-6d62aa2ea3b7.png\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2019-02-15/ddf6fe7b-b536-4183-932d-69a1189a3f59.png\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/20f659b04d3e7e5851c27ff9931c96fc.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2019-11-14/4420a8c3-49ed-46d8-ab55-15e7a638ca31.jpg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/26c3e9d5cfbaf4e8f13b2bdd38f48d71.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/0aa872fa74599dad7b6aefe6b6c035c0.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/6bc959e32a30424c7a5284a37676999c.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/1fa9861a8c99c5e9e8119fd2239fef5a.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/b62cabf1d2320c5761e3f4c15203fb20.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/6f6e54376a66cbc78e16700d4c424fe1.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/2f60753dfc875a6876adc35833a69d31.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/ae0116e589d8de712f8dafd0c356cefe.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/da910c98fcc8de1b4d2d1498cd7899fd.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/140349649d8b7d08c8e88bfbbaa2f900.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/a953bae2eeb7364ef3ef2976a97d07eb.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/4da59828136c3b1308aad0aa990778a7.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/4a365b61a80e47288c8609ccd5982396.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-11-17/cd0a8a96b783a51236812ce24c59a329.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-11-17/16008ac19768d05e7dee16406ff958a1.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-11-17/ef1d17b69ebf9449a8bb52459b168c26.jpeg\" style=\"width:100%;\"/>","FansCount":null,"ImageUrls":["https://omsproductionimg.yangkeduo.com/images/2017-12-12/bcf848aa71c6389607ae7a84b70f1543.jpeg","https://omsproductionimg.yangkeduo.com/images/2017-12-12/176019babfdecffa1d9f98f40b7e99b4.jpeg","https://omsproductionimg.yangkeduo.com/images/2017-12-12/efb5db42397550bffd3211ca6f197498.jpeg","https://omsproductionimg.yangkeduo.com/images/2017-12-12/d209ef7bcc9183c3bb8ca1dfdb108d49.jpeg","https://omsproductionimg.yangkeduo.com/images/2017-12-12/74257ab65f3f00da7a90fde9042fe640.jpeg","https://t00img.yangkeduo.com/goods/images/2019-08-17/e8fbd9cb-cc74-4caa-9380-84c46d27b008.jpg","https://t00img.yangkeduo.com/goods/images/2019-08-17/d76f515b-e375-4060-b94e-cf64f6b0964e.jpg","https://t00img.yangkeduo.com/goods/images/2019-08-17/f2f279b5-6000-4fbe-b99b-7c1cbd7884ea.jpg"],"MainImageVideo":null,"OfferId":1620002566,"OriginalPriceRangeInfos":[{"ConvertPrice":0,"Price":115,"Range":"3"}],"PriceRangeInfos":[{"ConvertPrice":0,"Price":95.4,"Range":"3"}],"ProductFeatureTuples":[{"Item1":"\u9762\u6599\u6750\u8d28","Item2":"\u4eff\u76ae\u8349"},{"Item1":"\u6210\u5206\u542b\u91cf","Item2":"71%\uff08\u542b\uff09\u201480%\uff08\u542b\uff09"},{"Item1":"\u7248\u578b","Item2":"\u4fee\u8eab"},{"Item1":"\u9886\u578b","Item2":"\u5706\u9886"},{"Item1":"\u8863\u957f","Item2":"\u77ed\u6b3e"},{"Item1":"\u662f\u5426\u5e26\u6bdb\u9886","Item2":"\u4e0d\u5e26\u6bdb\u9886"},{"Item1":"\u4e3b\u98ce\u683c","Item2":"\u6c14\u8d28\u540d\u5a9b"}],"ProductFeatures":{"\u4e3b\u98ce\u683c":"\u6c14\u8d28\u540d\u5a9b","\u6210\u5206\u542b\u91cf":"71%\uff08\u542b\uff09\u201480%\uff08\u542b\uff09","\u662f\u5426\u5e26\u6bdb\u9886":"\u4e0d\u5e26\u6bdb\u9886","\u7248\u578b":"\u4fee\u8eab","\u8863\u957f":"\u77ed\u6b3e","\u9762\u6599\u6750\u8d28":"\u4eff\u76ae\u8349","\u9886\u578b":"\u5706\u9886"},"RateCount":null,"RetryCount":0,"SellCount":"\u5df2\u62fc4.2\u4e07\u4ef6","SellerId":null,"SellerNick":null,"ShopId":"461742","ShopInfo":null,"ShopName":"\u679c\u679c\u5bb6\u6c14\u8d28\u5973\u88c5","ShopUrl":"http://yangkeduo.com/mall_page.html?mall_id=461742","SkuMaps":[{"AmountOnSale":73,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/062d42b525a7c786920cbb83ac772af7.jpeg","Key":"1215:1115500378;1226:119128","OriginalPrice":115,"Price":95.4,"SkuId":"57114357891","SpecAttributes":{"\u5c3a\u7801":"S\uff0890\u65a4\u4ee5\u4e0b\uff09","\u989c\u8272":"\u7c89\u8272\u4e24\u4ef6\u5957(\u5916\u5957+\u88d9\u5b50)"}},{"AmountOnSale":65,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/062d42b525a7c786920cbb83ac772af7.jpeg","Key":"1215:1115500378;1226:96784","OriginalPrice":115,"Price":95.4,"SkuId":"57114357892","SpecAttributes":{"\u5c3a\u7801":"M\uff0890-100\u65a4\uff09","\u989c\u8272":"\u7c89\u8272\u4e24\u4ef6\u5957(\u5916\u5957+\u88d9\u5b50)"}},{"AmountOnSale":82,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/062d42b525a7c786920cbb83ac772af7.jpeg","Key":"1215:1115500378;1226:33651","OriginalPrice":115,"Price":95.4,"SkuId":"57114357893","SpecAttributes":{"\u5c3a\u7801":"L\uff08100-110\u65a4\uff09","\u989c\u8272":"\u7c89\u8272\u4e24\u4ef6\u5957(\u5916\u5957+\u88d9\u5b50)"}},{"AmountOnSale":89,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/062d42b525a7c786920cbb83ac772af7.jpeg","Key":"1215:1115500378;1226:33652","OriginalPrice":115,"Price":95.4,"SkuId":"57114357894","SpecAttributes":{"\u5c3a\u7801":"XL\uff08110-120\u65a4\uff09","\u989c\u8272":"\u7c89\u8272\u4e24\u4ef6\u5957(\u5916\u5957+\u88d9\u5b50)"}},{"AmountOnSale":94,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/062d42b525a7c786920cbb83ac772af7.jpeg","Key":"1215:1115500378;1226:33653","OriginalPrice":115,"Price":95.4,"SkuId":"57114357895","SpecAttributes":{"\u5c3a\u7801":"2XL\uff08120-130\u65a4\uff09","\u989c\u8272":"\u7c89\u8272\u4e24\u4ef6\u5957(\u5916\u5957+\u88d9\u5b50)"}},{"AmountOnSale":105,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/062d42b525a7c786920cbb83ac772af7.jpeg","Key":"1215:1115500378;1226:33656","OriginalPrice":115,"Price":95.4,"SkuId":"57114357896","SpecAttributes":{"\u5c3a\u7801":"3XL\uff08130-140\u65a4\uff09","\u989c\u8272":"\u7c89\u8272\u4e24\u4ef6\u5957(\u5916\u5957+\u88d9\u5b50)"}},{"AmountOnSale":1051,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/415bed99d5a925123d7b7c39547205de.jpeg","Key":"1215:1115501666;1226:119128","OriginalPrice":115,"Price":95.4,"SkuId":"57114357897","SpecAttributes":{"\u5c3a\u7801":"S\uff0890\u65a4\u4ee5\u4e0b\uff09","\u989c\u8272":"\u7c73\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":88,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/415bed99d5a925123d7b7c39547205de.jpeg","Key":"1215:1115501666;1226:96784","OriginalPrice":115,"Price":95.4,"SkuId":"57114357898","SpecAttributes":{"\u5c3a\u7801":"M\uff0890-100\u65a4\uff09","\u989c\u8272":"\u7c73\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":80,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/415bed99d5a925123d7b7c39547205de.jpeg","Key":"1215:1115501666;1226:33651","OriginalPrice":115,"Price":95.4,"SkuId":"57114357899","SpecAttributes":{"\u5c3a\u7801":"L\uff08100-110\u65a4\uff09","\u989c\u8272":"\u7c73\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":660,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/415bed99d5a925123d7b7c39547205de.jpeg","Key":"1215:1115501666;1226:33652","OriginalPrice":115,"Price":95.4,"SkuId":"57114357900","SpecAttributes":{"\u5c3a\u7801":"XL\uff08110-120\u65a4\uff09","\u989c\u8272":"\u7c73\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":126,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/415bed99d5a925123d7b7c39547205de.jpeg","Key":"1215:1115501666;1226:33653","OriginalPrice":115,"Price":95.4,"SkuId":"57114357901","SpecAttributes":{"\u5c3a\u7801":"2XL\uff08120-130\u65a4\uff09","\u989c\u8272":"\u7c73\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":89,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/415bed99d5a925123d7b7c39547205de.jpeg","Key":"1215:1115501666;1226:33656","OriginalPrice":115,"Price":95.4,"SkuId":"57114357902","SpecAttributes":{"\u5c3a\u7801":"3XL\uff08130-140\u65a4\uff09","\u989c\u8272":"\u7c73\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":98,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-11-17/48b30664f0f7e526ab1b956e813f25cf.jpeg","Key":"1215:105309781;1226:119128","OriginalPrice":115,"Price":95.4,"SkuId":"103851107855","SpecAttributes":{"\u5c3a\u7801":"S\uff0890\u65a4\u4ee5\u4e0b\uff09","\u989c\u8272":"\u84dd\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":95,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-11-17/3660b7893ca5cda1ffcea745d10b2506.jpeg","Key":"1215:105309781;1226:96784","OriginalPrice":115,"Price":95.4,"SkuId":"103851107856","SpecAttributes":{"\u5c3a\u7801":"M\uff0890-100\u65a4\uff09","\u989c\u8272":"\u84dd\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":97,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-11-17/a4a5a671afbb2d8e1f4c21c0ced3bea8.jpeg","Key":"1215:105309781;1226:33651","OriginalPrice":115,"Price":95.4,"SkuId":"103851107857","SpecAttributes":{"\u5c3a\u7801":"L\uff08100-110\u65a4\uff09","\u989c\u8272":"\u84dd\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":97,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-11-17/f0551176629bf81f25757c160198dba1.jpeg","Key":"1215:105309781;1226:33652","OriginalPrice":115,"Price":95.4,"SkuId":"103851107858","SpecAttributes":{"\u5c3a\u7801":"XL\uff08110-120\u65a4\uff09","\u989c\u8272":"\u84dd\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":99,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-11-17/801a2e23140bfe76229f02aab0a8a5fe.jpeg","Key":"1215:105309781;1226:33653","OriginalPrice":115,"Price":95.4,"SkuId":"103851107853","SpecAttributes":{"\u5c3a\u7801":"2XL\uff08120-130\u65a4\uff09","\u989c\u8272":"\u84dd\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":100,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-11-17/2f202934f16f0eee41257b77bf489262.jpeg","Key":"1215:105309781;1226:33656","OriginalPrice":115,"Price":95.4,"SkuId":"103851107854","SpecAttributes":{"\u5c3a\u7801":"3XL\uff08130-140\u65a4\uff09","\u989c\u8272":"\u84dd\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}}],"SkuProps":[{"IsImg":true,"Prop":"\u989c\u8272","Value":[{"imageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/062d42b525a7c786920cbb83ac772af7.jpeg","name":"\u7c89\u8272\u4e24\u4ef6\u5957(\u5916\u5957+\u88d9\u5b50)","value":"1215:1115500378"},{"imageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/415bed99d5a925123d7b7c39547205de.jpeg","name":"\u7c73\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09","value":"1215:1115501666"},{"imageUrl":"http://t00img.yangkeduo.com/goods/images/2018-11-17/48b30664f0f7e526ab1b956e813f25cf.jpeg","name":"\u84dd\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09","value":"1215:105309781"}]},{"IsImg":false,"Prop":"\u5c3a\u7801","Value":[{"name":"S\uff0890\u65a4\u4ee5\u4e0b\uff09","value":"1226:119128"},{"name":"M\uff0890-100\u65a4\uff09","value":"1226:96784"},{"name":"L\uff08100-110\u65a4\uff09","value":"1226:33651"},{"name":"XL\uff08110-120\u65a4\uff09","value":"1226:33652"},{"name":"2XL\uff08120-130\u65a4\uff09","value":"1226:33653"},{"name":"3XL\uff08130-140\u65a4\uff09","value":"1226:33656"}]}],"SourceType":6,"Subject":"\u30102\u4ef6\u5957\u3011\u5957\u88c5\u79cb\u51ac\u65b0\u6b3e\u4eff\u736d\u5154\u6bdb\u9489\u73e0\u76ae\u8349\u6bdb\u6bdb\u77ed\u5916\u5957\u52a0\u539a\u5927\u8863\u5973\u88c5","Tag":null,"Unit":null,"UserId":"461742","_ddf":"app","format_check":"ok"},"reason":"","request_id":"gw-4.63510267214bd","secache":"c98b29872e8a4b28859db207944ba817","secache_date":"2026-06-23 19:38:25","secache_time":1666253415,"server_memory":"0.84MB","server_time":"Beijing/2023-10-20 16:10:15","translate_engine":"baidu","translate_language":"zh-CN"}
+
+INFO - 2026-06-23 19:38:25,046 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'eq': {'error_code': '0000'}}]
+INFO - 2026-06-23 19:38:25,046 - assertions.py:68 -[assertions:equal_assert] - 相等断言成功：接口实际结果：{'error_code': '0000'}，等于预期结果：{'error_code': '0000'}
+INFO - 2026-06-23 19:38:25,046 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,047 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,047 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,050 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：提交订单
+INFO - 2026-06-23 19:38:25,050 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/placeAnOrder
+INFO - 2026-06-23 19:38:25,050 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：post
+INFO - 2026-06-23 19:38:25,050 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：详情页面选择规格，提交订单
+INFO - 2026-06-23 19:38:25,050 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/json;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,050 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,050 - sendrequest.py:147 -[sendrequest:run_main] - 请求参数：{'json': {'goods_id': '18382788819', 'number': 2, 'propertyChildIds': '2:9', 'inviter_id': 127839112, 'price': '128', 'freight_insurance': '0.00', 'discount_code': '002399', 'consignee_info': {'name': '张三', 'phone': 13800000000, 'address': '北京市海淀区西三环北路74号院4栋3单元1008'}}}
+INFO - 2026-06-23 19:38:25,053 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"crateTime":"2026-06-23 19:38:25","error":"","error_code":"0000","message":"\u63d0\u4ea4\u8ba2\u5355\u6210\u529f","orderNumber":"921607350216715280312","translate_language":"zh-CN","userId":"9587679184472744266"}
+
+INFO - 2026-06-23 19:38:25,053 - apiutil_business.py:171 -[apiutil_business:extract_data] - json提取到参数：{'orderNumber': '921607350216715280312'}
+INFO - 2026-06-23 19:38:25,053 - apiutil_business.py:171 -[apiutil_business:extract_data] - json提取到参数：{'userId': '9587679184472744266'}
+INFO - 2026-06-23 19:38:25,053 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'eq': {'message': '提交订单成功'}}]
+INFO - 2026-06-23 19:38:25,054 - assertions.py:68 -[assertions:equal_assert] - 相等断言成功：接口实际结果：{'message': '提交订单成功'}，等于预期结果：{'message': '提交订单成功'}
+INFO - 2026-06-23 19:38:25,054 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,054 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,054 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,066 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：订单支付
+INFO - 2026-06-23 19:38:25,067 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/orderPay
+INFO - 2026-06-23 19:38:25,067 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：post
+INFO - 2026-06-23 19:38:25,067 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：订单支付
+INFO - 2026-06-23 19:38:25,067 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/json;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,067 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,067 - sendrequest.py:147 -[sendrequest:run_main] - 请求参数：{'json': {'orderNumber': '921607350216715280312', 'userId': '9587679184472744266', 'timeStamp': '1782214705'}}
+INFO - 2026-06-23 19:38:25,077 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"createTime":"2026-06-23 19:38:25","error":"","error_code":"0000","message":"\u8ba2\u5355\u652f\u4ed8\u6210\u529f","translate_language":"zh-CN"}
+
+INFO - 2026-06-23 19:38:25,077 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'eq': {'message': '订单支付成功'}}]
+INFO - 2026-06-23 19:38:25,077 - assertions.py:68 -[assertions:equal_assert] - 相等断言成功：接口实际结果：{'message': '订单支付成功'}，等于预期结果：{'message': '订单支付成功'}
+INFO - 2026-06-23 19:38:25,077 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,077 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,078 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,081 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：校验订单状态
+INFO - 2026-06-23 19:38:25,081 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/checkOrderStatus
+INFO - 2026-06-23 19:38:25,081 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：post
+INFO - 2026-06-23 19:38:25,081 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：校验商品订单状态
+INFO - 2026-06-23 19:38:25,081 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/json;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,082 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,082 - sendrequest.py:147 -[sendrequest:run_main] - 请求参数：{'json': {'orderNumber': '921607350216715280312', 'timeStamp': '1782214705'}}
+INFO - 2026-06-23 19:38:25,085 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"error":"","error_code":"","queryTime":"2026-06-23 19:38:25","status":"0","translate_language":"zh-CN"}
+
+INFO - 2026-06-23 19:38:25,085 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'eq': {'status': '0'}}]
+INFO - 2026-06-23 19:38:25,085 - assertions.py:68 -[assertions:equal_assert] - 相等断言成功：接口实际结果：{'status': '0'}，等于预期结果：{'status': '0'}
+INFO - 2026-06-23 19:38:25,085 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,085 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,086 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+ERROR - 2026-06-23 19:38:25,088 - readyaml.py:112 -[readyaml:get_extract_yaml] - 【extract.yaml】没有找到：cookie,--'cookie'
+ERROR - 2026-06-23 19:38:25,089 - readyaml.py:112 -[readyaml:get_extract_yaml] - 【extract.yaml】没有找到：cookie,--'cookie'
+INFO - 2026-06-23 19:38:25,089 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：商品列表
+INFO - 2026-06-23 19:38:25,089 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/goodsList
+INFO - 2026-06-23 19:38:25,089 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：Get
+INFO - 2026-06-23 19:38:25,089 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：获取商品列表
+INFO - 2026-06-23 19:38:25,090 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'token': 'None'}
+INFO - 2026-06-23 19:38:25,090 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,090 - sendrequest.py:150 -[sendrequest:run_main] - 请求参数：{'params': {'msgType': 'getHandsetListOfCust', 'page': 1, 'size': 20}}
+INFO - 2026-06-23 19:38:25,092 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"api_info":"today:21 max:10000 all[90=21+33+36];expires:2030-12-31","cache":0,"error_code":"0000","goodsList":[{"goodsId":"18382788819","goods_count":"233","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/bcf848aa71c6389607ae7a84b70f1543.jpeg","goods_name":"\u30102\u4ef6\u5957\u3011\u5957\u88c5\u79cb\u51ac\u65b0\u6b3e\u4eff\u736d\u5154\u6bdb\u9489\u73e0\u76ae\u8349\u6bdb\u6bdb\u77ed\u5916\u5957\u52a0\u539a\u5927\u8863\u5973\u88c5","original_price":"","unit_price":"\uffe599.00"},{"goodsId":"33809635011","goods_count":"521","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/176019babfdecffa1d9f98f40b7e99b4.jpeg","goods_name":"\u597d\u5947\u5c0f\u68ee\u6797\u5fc3\u94bb\u88c5\u7eb8\u5c3f\u88e4M22\u62c9\u62c9\u88e4L18/XL14\u8d85\u8584\u900f\u6c14\u88e4\u578b\u5c3f\u4e0d\u6e7f 1\u4ef6\u88c5","original_price":"","unit_price":"\uffe5108.00"},{"goodsId":"56996760797","goods_count":"1181","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/efb5db42397550bffd3211ca6f197498.jpeg","goods_name":"\u51bb\u5e72\u9e21\u5c0f\u80f8\u6574\u5757\u589e\u80a5\u8425\u517b\u53d1\u816e\u72d7\u72d7\u96f6\u98df\u65b0\u624b\u517b\u732b\u96f6\u98df\u5e7c\u732b\u96f6\u98df100g","original_price":"","unit_price":"\uffe517.80"},{"goodsId":"82193785267","goods_count":"3000+","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/efb5db42397550bffd3211ca6f197498.jpeg","goods_name":"\u3010\u81ea\u8425\u3011ISB\u4f0a\u73ca\u5a1c\u610f\u5927\u5229\u6c34\u679c\u7cfb\u5217\u5ba0\u7269\u72ac\u732b\u6c90\u6d74\u9732\u9664\u81ed\u9999\u6ce2\u62a4\u6bdb\u7d20","original_price":"","unit_price":"\uffe5650.00"},{"goodsId":"74190550836","goods_count":"1000+","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/efb5db42397550bffd3211ca6f197498.jpeg","goods_name":"\u3010\u65b0\u54c1\u96f60CM\u5d4c\u5165\u5f0f\u3011\u6d77\u5c14\u7535\u51b0\u7bb1410L\u5bb6\u7528\u6cd5\u5f0f\u56db\u95e8\u591a\u95e8\u5b98\u65b9\u6b63\u54c1","original_price":"","unit_price":"\uffe55746.00"}],"reason":"","request_id":"request_id","secache":"c98b29872e8a4b28859db207944ba817","secache_date":"2026-06-23 19:37:24","secache_time":1782214644000,"translate_language":"zh-CN"}
+
+INFO - 2026-06-23 19:38:25,092 - apiutil.py:183 -[apiutil:extract_data_list] - json提取到参数：{'goodsId': ['18382788819', '33809635011', '56996760797', '82193785267', '74190550836']}
+INFO - 2026-06-23 19:38:25,093 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'error_code': '0000'}}]
+INFO - 2026-06-23 19:38:25,093 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【0000】,实际结果【0000】
+INFO - 2026-06-23 19:38:25,093 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,093 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,095 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,104 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：商品详情
+INFO - 2026-06-23 19:38:25,104 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/productDetail
+INFO - 2026-06-23 19:38:25,104 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：post
+INFO - 2026-06-23 19:38:25,104 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：获取商品详情
+INFO - 2026-06-23 19:38:25,104 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/json;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,105 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,105 - sendrequest.py:147 -[sendrequest:run_main] - 请求参数：{'json': {'pro_id': '18382788819,33809635011,56996760797,82193785267,74190550836', 'page': 1, 'size': 20}}
+INFO - 2026-06-23 19:38:25,108 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"error":"\u4e0d\u5b58\u5728\u8be5\u5546\u54c1","error_code":"4000","goodsId":"","item":{},"secache_date":"2026-06-23 19:38:25","translate_language":"zh-CN"}
+
+INFO - 2026-06-23 19:38:25,108 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'error_code': '4000'}}]
+INFO - 2026-06-23 19:38:25,108 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【4000】,实际结果【4000】
+INFO - 2026-06-23 19:38:25,108 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,109 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,109 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,112 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：提交订单
+INFO - 2026-06-23 19:38:25,112 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/placeAnOrder
+INFO - 2026-06-23 19:38:25,112 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：post
+INFO - 2026-06-23 19:38:25,112 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：提交订单
+INFO - 2026-06-23 19:38:25,112 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/json;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,112 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,112 - sendrequest.py:147 -[sendrequest:run_main] - 请求参数：{'json': {'goods_id': '33809635011', 'number': 2, 'propertyChildIds': '2:9', 'inviter_id': '127839112', 'price': '128', 'freight_insurance': '0.0', 'discount_code': '002399', 'consignee_info': {'name': '张三', 'phone': 13800000000, 'address': '北京市海淀区西三环北路74号院4栋3单元1008'}}}
+INFO - 2026-06-23 19:38:25,115 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"crateTime":"2026-06-23 19:38:25","error":"","error_code":"0000","message":"\u63d0\u4ea4\u8ba2\u5355\u6210\u529f","orderNumber":"666296455957963915013","translate_language":"zh-CN","userId":"9587679184472744266"}
+
+INFO - 2026-06-23 19:38:25,115 - apiutil.py:154 -[apiutil:extract_data] - 提取接口的返回值：
+INFO - 2026-06-23 19:38:25,115 - apiutil.py:154 -[apiutil:extract_data] - 提取接口的返回值：
+INFO - 2026-06-23 19:38:25,116 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'eq': {'message': '提交订单成功'}}, {'eq': {'error_code': '0000'}}]
+INFO - 2026-06-23 19:38:25,116 - assertions.py:68 -[assertions:equal_assert] - 相等断言成功：接口实际结果：{'message': '提交订单成功'}，等于预期结果：{'message': '提交订单成功'}
+INFO - 2026-06-23 19:38:25,116 - assertions.py:68 -[assertions:equal_assert] - 相等断言成功：接口实际结果：{'error_code': '0000'}，等于预期结果：{'error_code': '0000'}
+INFO - 2026-06-23 19:38:25,116 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,116 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,117 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,129 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：订单支付
+INFO - 2026-06-23 19:38:25,129 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/orderPay
+INFO - 2026-06-23 19:38:25,129 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：post
+INFO - 2026-06-23 19:38:25,129 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：订单支付
+INFO - 2026-06-23 19:38:25,129 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/json;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,129 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,129 - sendrequest.py:147 -[sendrequest:run_main] - 请求参数：{'json': {'orderNumber': '666296455957963915013', 'userId': '9587679184472744266', 'timeStamp': '1782214705'}}
+INFO - 2026-06-23 19:38:25,140 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"createTime":"2026-06-23 19:38:25","error":"","error_code":"0000","message":"\u8ba2\u5355\u652f\u4ed8\u6210\u529f","translate_language":"zh-CN"}
+
+INFO - 2026-06-23 19:38:25,141 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'message': '订单支付成功'}}, {'contains': {'error_code': '0000'}}]
+INFO - 2026-06-23 19:38:25,141 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【订单支付成功】,实际结果【订单支付成功】
+INFO - 2026-06-23 19:38:25,141 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【0000】,实际结果【0000】
+INFO - 2026-06-23 19:38:25,141 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,141 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,142 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,145 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：新增用户
+INFO - 2026-06-23 19:38:25,145 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/addUser
+INFO - 2026-06-23 19:38:25,145 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:38:25,146 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：正常新增用户
+INFO - 2026-06-23 19:38:25,146 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,146 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,146 - sendrequest.py:144 -[sendrequest:run_main] - 请求参数：{'data': {'username': 'testadduser', 'password': 'tset6789890', 'role_id': 123456789, 'dates': '2023-12-31', 'phone': 13800000000, 'token': 'b2B501f3DEDC0DCd61CC86a4357C3'}}
+INFO - 2026-06-23 19:38:25,149 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"error_code":null,"msg":"\u65b0\u589e\u6210\u529f","msg_code":200}
+
+INFO - 2026-06-23 19:38:25,149 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'status_code': 200}}, {'contains': {'msg': '新增成功'}}]
+INFO - 2026-06-23 19:38:25,149 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【新增成功】,实际结果【新增成功】
+INFO - 2026-06-23 19:38:25,149 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,150 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,150 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,152 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：新增用户
+INFO - 2026-06-23 19:38:25,152 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/addUser
+INFO - 2026-06-23 19:38:25,152 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:38:25,152 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：无效新增·缺少token
+INFO - 2026-06-23 19:38:25,152 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,152 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,152 - sendrequest.py:144 -[sendrequest:run_main] - 请求参数：{'data': {'username': 'testadduser', 'password': 'tset6789890', 'role_id': 123456789, 'dates': '2023-12-31', 'phone': 13800000000, 'token': None}}
+INFO - 2026-06-23 19:38:25,170 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"msg":"\u65b0\u589e\u5931\u8d25","msg_code":9001}
+
+INFO - 2026-06-23 19:38:25,170 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'status_code': 200}}, {'contains': {'msg': '新增失败'}}]
+INFO - 2026-06-23 19:38:25,170 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【新增失败】,实际结果【新增失败】
+INFO - 2026-06-23 19:38:25,170 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,171 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,171 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,172 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：新增用户
+INFO - 2026-06-23 19:38:25,172 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/addUser
+INFO - 2026-06-23 19:38:25,172 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:38:25,173 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：无效新增·缺少必填参数username
+INFO - 2026-06-23 19:38:25,173 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,173 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,173 - sendrequest.py:144 -[sendrequest:run_main] - 请求参数：{'data': {'password': 'tset6789890', 'role_id': 123456789, 'dates': '2023-12-31', 'phone': 13800000000, 'token': None}}
+INFO - 2026-06-23 19:38:25,185 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"msg":"\u65b0\u589e\u5931\u8d25","msg_code":9001}
+
+INFO - 2026-06-23 19:38:25,186 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'status_code': 200}}, {'contains': {'msg': '新增失败'}}]
+INFO - 2026-06-23 19:38:25,186 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【新增失败】,实际结果【新增失败】
+INFO - 2026-06-23 19:38:25,186 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,186 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,187 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,189 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：新增用户
+INFO - 2026-06-23 19:38:25,189 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/addUser
+INFO - 2026-06-23 19:38:25,189 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:38:25,189 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：无效新增·缺少必填参数role_id
+INFO - 2026-06-23 19:38:25,189 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,189 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,189 - sendrequest.py:144 -[sendrequest:run_main] - 请求参数：{'data': {'username': 'testadduser', 'password': 'tset6789890', 'dates': '2023-12-31', 'phone': 13800000000, 'token': None}}
+INFO - 2026-06-23 19:38:25,191 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"msg":"\u65b0\u589e\u5931\u8d25","msg_code":9001}
+
+INFO - 2026-06-23 19:38:25,191 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'status_code': 200}}, {'contains': {'msg': '新增失败'}}]
+INFO - 2026-06-23 19:38:25,192 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【新增失败】,实际结果【新增失败】
+INFO - 2026-06-23 19:38:25,192 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,192 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,192 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,193 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：修改用户
+INFO - 2026-06-23 19:38:25,193 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/updateUser
+INFO - 2026-06-23 19:38:25,193 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:38:25,193 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：正常修改用户信息
+INFO - 2026-06-23 19:38:25,193 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,195 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,195 - sendrequest.py:144 -[sendrequest:run_main] - 请求参数：{'data': {'username': 'testadduser', 'password': 'tset6789#$123', 'role_id': 89588181111112343, 'dates': '2023-12-31', 'phone': 13800000000}}
+INFO - 2026-06-23 19:38:25,198 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"error_code":null,"msg":"\u66f4\u65b0\u6210\u529f","msg_code":200}
+
+INFO - 2026-06-23 19:38:25,198 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'status_code': 200}}, {'contains': {'msg': '更新成功'}}]
+INFO - 2026-06-23 19:38:25,198 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【更新成功】,实际结果【更新成功】
+INFO - 2026-06-23 19:38:25,198 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,198 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,199 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,200 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：删除用户
+INFO - 2026-06-23 19:38:25,201 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/deleteUser
+INFO - 2026-06-23 19:38:25,201 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:38:25,201 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：有效删除用户
+INFO - 2026-06-23 19:38:25,201 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,201 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,201 - sendrequest.py:144 -[sendrequest:run_main] - 请求参数：{'data': {'user_id': 123839387391912}}
+INFO - 2026-06-23 19:38:25,203 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"error_code":null,"msg":"\u5220\u9664\u6210\u529f!","msg_code":200}
+
+INFO - 2026-06-23 19:38:25,203 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'msg': '删除成功'}}]
+INFO - 2026-06-23 19:38:25,203 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【删除成功】,实际结果【删除成功!】
+INFO - 2026-06-23 19:38:25,203 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,204 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,204 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,205 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：删除用户
+INFO - 2026-06-23 19:38:25,205 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/deleteUser
+INFO - 2026-06-23 19:38:25,205 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:38:25,205 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：无效删除用户·userid不存在
+INFO - 2026-06-23 19:38:25,205 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,205 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,205 - sendrequest.py:144 -[sendrequest:run_main] - 请求参数：{'data': {'user_id': 1238393873922}}
+INFO - 2026-06-23 19:38:25,207 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"msg":"\u5220\u9664\u5931\u8d25\uff0c\u7528\u6237id\u4e0d\u5b58\u5728!","msg_code":9001}
+
+INFO - 2026-06-23 19:38:25,208 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'msg': '删除失败'}}]
+INFO - 2026-06-23 19:38:25,208 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【删除失败】,实际结果【删除失败，用户id不存在!】
+INFO - 2026-06-23 19:38:25,208 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,208 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,208 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,210 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：删除用户
+INFO - 2026-06-23 19:38:25,210 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/deleteUser
+INFO - 2026-06-23 19:38:25,210 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:38:25,210 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：无效删除用户·userid为空
+INFO - 2026-06-23 19:38:25,210 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,210 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,210 - sendrequest.py:144 -[sendrequest:run_main] - 请求参数：{'data': {'user_id': 1238393873922}}
+INFO - 2026-06-23 19:38:25,212 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"msg":"\u5220\u9664\u5931\u8d25\uff0c\u7528\u6237id\u4e0d\u5b58\u5728!","msg_code":9001}
+
+INFO - 2026-06-23 19:38:25,212 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'msg': '删除失败'}}]
+INFO - 2026-06-23 19:38:25,212 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【删除失败】,实际结果【删除失败，用户id不存在!】
+INFO - 2026-06-23 19:38:25,212 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,213 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,213 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,215 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：删除用户
+INFO - 2026-06-23 19:38:25,215 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/deleteUser
+INFO - 2026-06-23 19:38:25,215 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:38:25,215 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：无效删除用户·缺少必填参数
+INFO - 2026-06-23 19:38:25,215 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,215 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,217 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"msg":"\u5220\u9664\u5931\u8d25\uff0c\u7528\u6237id\u4e0d\u5b58\u5728!","msg_code":9001}
+
+INFO - 2026-06-23 19:38:25,217 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'msg': '删除失败'}}]
+INFO - 2026-06-23 19:38:25,217 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【删除失败】,实际结果【删除失败，用户id不存在!】
+INFO - 2026-06-23 19:38:25,217 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,217 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:38:25,219 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:38:25,221 - sendrequest.py:135 -[sendrequest:run_main] - 接口名称：用户查询
+INFO - 2026-06-23 19:38:25,221 - sendrequest.py:136 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/queryUser
+INFO - 2026-06-23 19:38:25,221 - sendrequest.py:137 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:38:25,221 - sendrequest.py:138 -[sendrequest:run_main] - 测试用例名称：有效查询用户
+INFO - 2026-06-23 19:38:25,221 - sendrequest.py:139 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:38:25,221 - sendrequest.py:140 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:38:25,221 - sendrequest.py:144 -[sendrequest:run_main] - 请求参数：{'data': {'user_id': 123839387391912}}
+INFO - 2026-06-23 19:38:25,223 - sendrequest.py:108 -[sendrequest:send_request] - 接口返回信息：{"error_code":null,"msg":"\u67e5\u8be2\u6210\u529f!","msg_code":200}
+
+INFO - 2026-06-23 19:38:25,223 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'msg': '查询成功'}}, {'eq': {'msg_code': 200}}]
+INFO - 2026-06-23 19:38:25,224 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【查询成功】,实际结果【查询成功!】
+INFO - 2026-06-23 19:38:25,224 - assertions.py:68 -[assertions:equal_assert] - 相等断言成功：接口实际结果：{'msg_code': 200}，等于预期结果：{'msg_code': 200}
+INFO - 2026-06-23 19:38:25,224 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:38:25,224 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:39,992 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：用户登录
+INFO - 2026-06-23 19:45:39,992 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/login
+INFO - 2026-06-23 19:45:39,992 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：post
+INFO - 2026-06-23 19:45:39,992 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：用户名和密码正确登录验证
+INFO - 2026-06-23 19:45:39,993 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:45:39,993 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:39,993 - sendrequest.py:106 -[sendrequest:run_main] - 请求参数：{'data': {'user_name': 'test01', 'passwd': 'admin123'}}
+INFO - 2026-06-23 19:45:39,998 - sendrequest.py:69 -[sendrequest:send_request] - cookie：{'Cookie': {'access_token_cookie': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc4MjIxNTEzOSwianRpIjoiOTM5YWNjMDAtMzVlYy00MmZlLThjYjItYzAwYTU2Y2NiYzRjIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6ImV4YW1wbGVfdXNlciIsIm5iZiI6MTc4MjIxNTEzOSwiY3NyZiI6IjMxZjNjM2JjLTAwODItNGU5NC1hYWUxLWYzZDI3NzY4ZjM1NSIsImV4cCI6MTc4MjIxNjAzOX0.mIktsSDyzgGOVlyF8S52SFaU0gi6CcVAE0aXhpyF3bY', 'csrf_access_token': '31f3c3bc-0082-4e94-aae1-f3d27768f355'}}
+INFO - 2026-06-23 19:45:39,998 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"error_code":null,"msg":"\u767b\u5f55\u6210\u529f","msg_code":200,"orgId":"6140913758128971280","token":"4d9CB60B4c6989df8BdfDBBFdf3C7","userId":"9587679184472744266"}
+
+INFO - 2026-06-23 19:45:39,999 - apiutil.py:164 -[apiutil:extract_data] - 提取接口的返回值：
+INFO - 2026-06-23 19:45:39,999 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'error_code': 'none'}}, {'eq': {'msg': '登录成功'}}]
+INFO - 2026-06-23 19:45:39,999 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【None】,实际结果【[None]】
+INFO - 2026-06-23 19:45:39,999 - assertions.py:68 -[assertions:equal_assert] - 相等断言成功：接口实际结果：{'msg': '登录成功'}，等于预期结果：{'msg': '登录成功'}
+INFO - 2026-06-23 19:45:39,999 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,000 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,009 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：商品列表
+INFO - 2026-06-23 19:45:40,009 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/goodsList
+INFO - 2026-06-23 19:45:40,009 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：Get
+INFO - 2026-06-23 19:45:40,009 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：获取商品列表
+INFO - 2026-06-23 19:45:40,009 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'token': '4d9CB60B4c6989df8BdfDBBFdf3C7'}
+INFO - 2026-06-23 19:45:40,009 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,009 - sendrequest.py:112 -[sendrequest:run_main] - 请求参数：{'params': {'msgType': 'getHandsetListOfCust', 'page': 1, 'size': 20}}
+INFO - 2026-06-23 19:45:40,034 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"api_info":"today:21 max:10000 all[90=21+33+36];expires:2030-12-31","cache":0,"error_code":"0000","goodsList":[{"goodsId":"18382788819","goods_count":"233","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/bcf848aa71c6389607ae7a84b70f1543.jpeg","goods_name":"\u30102\u4ef6\u5957\u3011\u5957\u88c5\u79cb\u51ac\u65b0\u6b3e\u4eff\u736d\u5154\u6bdb\u9489\u73e0\u76ae\u8349\u6bdb\u6bdb\u77ed\u5916\u5957\u52a0\u539a\u5927\u8863\u5973\u88c5","original_price":"","unit_price":"\uffe599.00"},{"goodsId":"33809635011","goods_count":"521","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/176019babfdecffa1d9f98f40b7e99b4.jpeg","goods_name":"\u597d\u5947\u5c0f\u68ee\u6797\u5fc3\u94bb\u88c5\u7eb8\u5c3f\u88e4M22\u62c9\u62c9\u88e4L18/XL14\u8d85\u8584\u900f\u6c14\u88e4\u578b\u5c3f\u4e0d\u6e7f 1\u4ef6\u88c5","original_price":"","unit_price":"\uffe5108.00"},{"goodsId":"56996760797","goods_count":"1181","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/efb5db42397550bffd3211ca6f197498.jpeg","goods_name":"\u51bb\u5e72\u9e21\u5c0f\u80f8\u6574\u5757\u589e\u80a5\u8425\u517b\u53d1\u816e\u72d7\u72d7\u96f6\u98df\u65b0\u624b\u517b\u732b\u96f6\u98df\u5e7c\u732b\u96f6\u98df100g","original_price":"","unit_price":"\uffe517.80"},{"goodsId":"82193785267","goods_count":"3000+","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/efb5db42397550bffd3211ca6f197498.jpeg","goods_name":"\u3010\u81ea\u8425\u3011ISB\u4f0a\u73ca\u5a1c\u610f\u5927\u5229\u6c34\u679c\u7cfb\u5217\u5ba0\u7269\u72ac\u732b\u6c90\u6d74\u9732\u9664\u81ed\u9999\u6ce2\u62a4\u6bdb\u7d20","original_price":"","unit_price":"\uffe5650.00"},{"goodsId":"74190550836","goods_count":"1000+","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/efb5db42397550bffd3211ca6f197498.jpeg","goods_name":"\u3010\u65b0\u54c1\u96f60CM\u5d4c\u5165\u5f0f\u3011\u6d77\u5c14\u7535\u51b0\u7bb1410L\u5bb6\u7528\u6cd5\u5f0f\u56db\u95e8\u591a\u95e8\u5b98\u65b9\u6b63\u54c1","original_price":"","unit_price":"\uffe55746.00"}],"reason":"","request_id":"request_id","secache":"c98b29872e8a4b28859db207944ba817","secache_date":"2026-06-23 19:37:24","secache_time":1782214644000,"translate_language":"zh-CN"}
+
+INFO - 2026-06-23 19:45:40,034 - apiutil_business.py:205 -[apiutil_business:extract_data_list] - json提取到参数：{'goodsIds': ['18382788819', '33809635011', '56996760797', '82193785267', '74190550836']}
+INFO - 2026-06-23 19:45:40,035 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'error_code': '0000'}}]
+INFO - 2026-06-23 19:45:40,035 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【0000】,实际结果【0000】
+INFO - 2026-06-23 19:45:40,035 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,036 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,036 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,046 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：商品详情
+INFO - 2026-06-23 19:45:40,046 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/productDetail
+INFO - 2026-06-23 19:45:40,046 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：post
+INFO - 2026-06-23 19:45:40,046 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：获取商品详情
+INFO - 2026-06-23 19:45:40,046 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/json;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,047 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,047 - sendrequest.py:109 -[sendrequest:run_main] - 请求参数：{'json': {'pro_id': '18382788819', 'page': 1, 'size': 20}}
+INFO - 2026-06-23 19:45:40,050 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"api_info":"today:21 max:10000 all[90=21+33+36];expires:2030-12-31","api_type":"pinduoduo","cache":0,"call_args":{"num_iid":"1620002566"},"client_ip":"106.6.39.223","error":"","error_code":"0000","execution_time":"0.437","goodsId":"74190550836","item":{"AmountOnSale":3188,"CategoryId":8484,"Coupon":null,"Delivery":{"From":null,"Info":null,"MarkInfo":null,"Postage":"\u5feb\u9012 \u514d\u8fd0\u8d39","To":null,"extras":null},"DescUrl":null,"Detail":"<img src=\"https://img.pddpic.com/mms-material-img/2022-09-18/3f89d470-1af8-4dee-b529-6d62aa2ea3b7.png\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2019-02-15/ddf6fe7b-b536-4183-932d-69a1189a3f59.png\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/20f659b04d3e7e5851c27ff9931c96fc.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2019-11-14/4420a8c3-49ed-46d8-ab55-15e7a638ca31.jpg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/26c3e9d5cfbaf4e8f13b2bdd38f48d71.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/0aa872fa74599dad7b6aefe6b6c035c0.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/6bc959e32a30424c7a5284a37676999c.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/1fa9861a8c99c5e9e8119fd2239fef5a.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/b62cabf1d2320c5761e3f4c15203fb20.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/6f6e54376a66cbc78e16700d4c424fe1.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/2f60753dfc875a6876adc35833a69d31.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/ae0116e589d8de712f8dafd0c356cefe.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/da910c98fcc8de1b4d2d1498cd7899fd.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/140349649d8b7d08c8e88bfbbaa2f900.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/a953bae2eeb7364ef3ef2976a97d07eb.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/4da59828136c3b1308aad0aa990778a7.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-09-02/4a365b61a80e47288c8609ccd5982396.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-11-17/cd0a8a96b783a51236812ce24c59a329.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-11-17/16008ac19768d05e7dee16406ff958a1.jpeg\" style=\"width:100%;\"/><img src=\"https://t00img.yangkeduo.com/goods/images/2018-11-17/ef1d17b69ebf9449a8bb52459b168c26.jpeg\" style=\"width:100%;\"/>","FansCount":null,"ImageUrls":["https://omsproductionimg.yangkeduo.com/images/2017-12-12/bcf848aa71c6389607ae7a84b70f1543.jpeg","https://omsproductionimg.yangkeduo.com/images/2017-12-12/176019babfdecffa1d9f98f40b7e99b4.jpeg","https://omsproductionimg.yangkeduo.com/images/2017-12-12/efb5db42397550bffd3211ca6f197498.jpeg","https://omsproductionimg.yangkeduo.com/images/2017-12-12/d209ef7bcc9183c3bb8ca1dfdb108d49.jpeg","https://omsproductionimg.yangkeduo.com/images/2017-12-12/74257ab65f3f00da7a90fde9042fe640.jpeg","https://t00img.yangkeduo.com/goods/images/2019-08-17/e8fbd9cb-cc74-4caa-9380-84c46d27b008.jpg","https://t00img.yangkeduo.com/goods/images/2019-08-17/d76f515b-e375-4060-b94e-cf64f6b0964e.jpg","https://t00img.yangkeduo.com/goods/images/2019-08-17/f2f279b5-6000-4fbe-b99b-7c1cbd7884ea.jpg"],"MainImageVideo":null,"OfferId":1620002566,"OriginalPriceRangeInfos":[{"ConvertPrice":0,"Price":115,"Range":"3"}],"PriceRangeInfos":[{"ConvertPrice":0,"Price":95.4,"Range":"3"}],"ProductFeatureTuples":[{"Item1":"\u9762\u6599\u6750\u8d28","Item2":"\u4eff\u76ae\u8349"},{"Item1":"\u6210\u5206\u542b\u91cf","Item2":"71%\uff08\u542b\uff09\u201480%\uff08\u542b\uff09"},{"Item1":"\u7248\u578b","Item2":"\u4fee\u8eab"},{"Item1":"\u9886\u578b","Item2":"\u5706\u9886"},{"Item1":"\u8863\u957f","Item2":"\u77ed\u6b3e"},{"Item1":"\u662f\u5426\u5e26\u6bdb\u9886","Item2":"\u4e0d\u5e26\u6bdb\u9886"},{"Item1":"\u4e3b\u98ce\u683c","Item2":"\u6c14\u8d28\u540d\u5a9b"}],"ProductFeatures":{"\u4e3b\u98ce\u683c":"\u6c14\u8d28\u540d\u5a9b","\u6210\u5206\u542b\u91cf":"71%\uff08\u542b\uff09\u201480%\uff08\u542b\uff09","\u662f\u5426\u5e26\u6bdb\u9886":"\u4e0d\u5e26\u6bdb\u9886","\u7248\u578b":"\u4fee\u8eab","\u8863\u957f":"\u77ed\u6b3e","\u9762\u6599\u6750\u8d28":"\u4eff\u76ae\u8349","\u9886\u578b":"\u5706\u9886"},"RateCount":null,"RetryCount":0,"SellCount":"\u5df2\u62fc4.2\u4e07\u4ef6","SellerId":null,"SellerNick":null,"ShopId":"461742","ShopInfo":null,"ShopName":"\u679c\u679c\u5bb6\u6c14\u8d28\u5973\u88c5","ShopUrl":"http://yangkeduo.com/mall_page.html?mall_id=461742","SkuMaps":[{"AmountOnSale":73,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/062d42b525a7c786920cbb83ac772af7.jpeg","Key":"1215:1115500378;1226:119128","OriginalPrice":115,"Price":95.4,"SkuId":"57114357891","SpecAttributes":{"\u5c3a\u7801":"S\uff0890\u65a4\u4ee5\u4e0b\uff09","\u989c\u8272":"\u7c89\u8272\u4e24\u4ef6\u5957(\u5916\u5957+\u88d9\u5b50)"}},{"AmountOnSale":65,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/062d42b525a7c786920cbb83ac772af7.jpeg","Key":"1215:1115500378;1226:96784","OriginalPrice":115,"Price":95.4,"SkuId":"57114357892","SpecAttributes":{"\u5c3a\u7801":"M\uff0890-100\u65a4\uff09","\u989c\u8272":"\u7c89\u8272\u4e24\u4ef6\u5957(\u5916\u5957+\u88d9\u5b50)"}},{"AmountOnSale":82,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/062d42b525a7c786920cbb83ac772af7.jpeg","Key":"1215:1115500378;1226:33651","OriginalPrice":115,"Price":95.4,"SkuId":"57114357893","SpecAttributes":{"\u5c3a\u7801":"L\uff08100-110\u65a4\uff09","\u989c\u8272":"\u7c89\u8272\u4e24\u4ef6\u5957(\u5916\u5957+\u88d9\u5b50)"}},{"AmountOnSale":89,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/062d42b525a7c786920cbb83ac772af7.jpeg","Key":"1215:1115500378;1226:33652","OriginalPrice":115,"Price":95.4,"SkuId":"57114357894","SpecAttributes":{"\u5c3a\u7801":"XL\uff08110-120\u65a4\uff09","\u989c\u8272":"\u7c89\u8272\u4e24\u4ef6\u5957(\u5916\u5957+\u88d9\u5b50)"}},{"AmountOnSale":94,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/062d42b525a7c786920cbb83ac772af7.jpeg","Key":"1215:1115500378;1226:33653","OriginalPrice":115,"Price":95.4,"SkuId":"57114357895","SpecAttributes":{"\u5c3a\u7801":"2XL\uff08120-130\u65a4\uff09","\u989c\u8272":"\u7c89\u8272\u4e24\u4ef6\u5957(\u5916\u5957+\u88d9\u5b50)"}},{"AmountOnSale":105,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/062d42b525a7c786920cbb83ac772af7.jpeg","Key":"1215:1115500378;1226:33656","OriginalPrice":115,"Price":95.4,"SkuId":"57114357896","SpecAttributes":{"\u5c3a\u7801":"3XL\uff08130-140\u65a4\uff09","\u989c\u8272":"\u7c89\u8272\u4e24\u4ef6\u5957(\u5916\u5957+\u88d9\u5b50)"}},{"AmountOnSale":1051,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/415bed99d5a925123d7b7c39547205de.jpeg","Key":"1215:1115501666;1226:119128","OriginalPrice":115,"Price":95.4,"SkuId":"57114357897","SpecAttributes":{"\u5c3a\u7801":"S\uff0890\u65a4\u4ee5\u4e0b\uff09","\u989c\u8272":"\u7c73\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":88,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/415bed99d5a925123d7b7c39547205de.jpeg","Key":"1215:1115501666;1226:96784","OriginalPrice":115,"Price":95.4,"SkuId":"57114357898","SpecAttributes":{"\u5c3a\u7801":"M\uff0890-100\u65a4\uff09","\u989c\u8272":"\u7c73\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":80,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/415bed99d5a925123d7b7c39547205de.jpeg","Key":"1215:1115501666;1226:33651","OriginalPrice":115,"Price":95.4,"SkuId":"57114357899","SpecAttributes":{"\u5c3a\u7801":"L\uff08100-110\u65a4\uff09","\u989c\u8272":"\u7c73\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":660,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/415bed99d5a925123d7b7c39547205de.jpeg","Key":"1215:1115501666;1226:33652","OriginalPrice":115,"Price":95.4,"SkuId":"57114357900","SpecAttributes":{"\u5c3a\u7801":"XL\uff08110-120\u65a4\uff09","\u989c\u8272":"\u7c73\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":126,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/415bed99d5a925123d7b7c39547205de.jpeg","Key":"1215:1115501666;1226:33653","OriginalPrice":115,"Price":95.4,"SkuId":"57114357901","SpecAttributes":{"\u5c3a\u7801":"2XL\uff08120-130\u65a4\uff09","\u989c\u8272":"\u7c73\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":89,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/415bed99d5a925123d7b7c39547205de.jpeg","Key":"1215:1115501666;1226:33656","OriginalPrice":115,"Price":95.4,"SkuId":"57114357902","SpecAttributes":{"\u5c3a\u7801":"3XL\uff08130-140\u65a4\uff09","\u989c\u8272":"\u7c73\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":98,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-11-17/48b30664f0f7e526ab1b956e813f25cf.jpeg","Key":"1215:105309781;1226:119128","OriginalPrice":115,"Price":95.4,"SkuId":"103851107855","SpecAttributes":{"\u5c3a\u7801":"S\uff0890\u65a4\u4ee5\u4e0b\uff09","\u989c\u8272":"\u84dd\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":95,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-11-17/3660b7893ca5cda1ffcea745d10b2506.jpeg","Key":"1215:105309781;1226:96784","OriginalPrice":115,"Price":95.4,"SkuId":"103851107856","SpecAttributes":{"\u5c3a\u7801":"M\uff0890-100\u65a4\uff09","\u989c\u8272":"\u84dd\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":97,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-11-17/a4a5a671afbb2d8e1f4c21c0ced3bea8.jpeg","Key":"1215:105309781;1226:33651","OriginalPrice":115,"Price":95.4,"SkuId":"103851107857","SpecAttributes":{"\u5c3a\u7801":"L\uff08100-110\u65a4\uff09","\u989c\u8272":"\u84dd\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":97,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-11-17/f0551176629bf81f25757c160198dba1.jpeg","Key":"1215:105309781;1226:33652","OriginalPrice":115,"Price":95.4,"SkuId":"103851107858","SpecAttributes":{"\u5c3a\u7801":"XL\uff08110-120\u65a4\uff09","\u989c\u8272":"\u84dd\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":99,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-11-17/801a2e23140bfe76229f02aab0a8a5fe.jpeg","Key":"1215:105309781;1226:33653","OriginalPrice":115,"Price":95.4,"SkuId":"103851107853","SpecAttributes":{"\u5c3a\u7801":"2XL\uff08120-130\u65a4\uff09","\u989c\u8272":"\u84dd\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}},{"AmountOnSale":100,"ImageUrl":"http://t00img.yangkeduo.com/goods/images/2018-11-17/2f202934f16f0eee41257b77bf489262.jpeg","Key":"1215:105309781;1226:33656","OriginalPrice":115,"Price":95.4,"SkuId":"103851107854","SpecAttributes":{"\u5c3a\u7801":"3XL\uff08130-140\u65a4\uff09","\u989c\u8272":"\u84dd\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09"}}],"SkuProps":[{"IsImg":true,"Prop":"\u989c\u8272","Value":[{"imageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/062d42b525a7c786920cbb83ac772af7.jpeg","name":"\u7c89\u8272\u4e24\u4ef6\u5957(\u5916\u5957+\u88d9\u5b50)","value":"1215:1115500378"},{"imageUrl":"http://t00img.yangkeduo.com/goods/images/2018-08-28/415bed99d5a925123d7b7c39547205de.jpeg","name":"\u7c73\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09","value":"1215:1115501666"},{"imageUrl":"http://t00img.yangkeduo.com/goods/images/2018-11-17/48b30664f0f7e526ab1b956e813f25cf.jpeg","name":"\u84dd\u8272\u4e24\u4ef6\u5957\uff08\u5916\u5957+\u88d9\u5b50\uff09","value":"1215:105309781"}]},{"IsImg":false,"Prop":"\u5c3a\u7801","Value":[{"name":"S\uff0890\u65a4\u4ee5\u4e0b\uff09","value":"1226:119128"},{"name":"M\uff0890-100\u65a4\uff09","value":"1226:96784"},{"name":"L\uff08100-110\u65a4\uff09","value":"1226:33651"},{"name":"XL\uff08110-120\u65a4\uff09","value":"1226:33652"},{"name":"2XL\uff08120-130\u65a4\uff09","value":"1226:33653"},{"name":"3XL\uff08130-140\u65a4\uff09","value":"1226:33656"}]}],"SourceType":6,"Subject":"\u30102\u4ef6\u5957\u3011\u5957\u88c5\u79cb\u51ac\u65b0\u6b3e\u4eff\u736d\u5154\u6bdb\u9489\u73e0\u76ae\u8349\u6bdb\u6bdb\u77ed\u5916\u5957\u52a0\u539a\u5927\u8863\u5973\u88c5","Tag":null,"Unit":null,"UserId":"461742","_ddf":"app","format_check":"ok"},"reason":"","request_id":"gw-4.63510267214bd","secache":"c98b29872e8a4b28859db207944ba817","secache_date":"2026-06-23 19:45:40","secache_time":1666253415,"server_memory":"0.84MB","server_time":"Beijing/2023-10-20 16:10:15","translate_engine":"baidu","translate_language":"zh-CN"}
+
+INFO - 2026-06-23 19:45:40,051 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'eq': {'error_code': '0000'}}]
+INFO - 2026-06-23 19:45:40,051 - assertions.py:68 -[assertions:equal_assert] - 相等断言成功：接口实际结果：{'error_code': '0000'}，等于预期结果：{'error_code': '0000'}
+INFO - 2026-06-23 19:45:40,051 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,051 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,052 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,054 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：提交订单
+INFO - 2026-06-23 19:45:40,054 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/placeAnOrder
+INFO - 2026-06-23 19:45:40,054 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：post
+INFO - 2026-06-23 19:45:40,054 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：详情页面选择规格，提交订单
+INFO - 2026-06-23 19:45:40,054 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/json;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,054 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,054 - sendrequest.py:109 -[sendrequest:run_main] - 请求参数：{'json': {'goods_id': '18382788819', 'number': 2, 'propertyChildIds': '2:9', 'inviter_id': 127839112, 'price': '128', 'freight_insurance': '0.00', 'discount_code': '002399', 'consignee_info': {'name': '张三', 'phone': 13800000000, 'address': '北京市海淀区西三环北路74号院4栋3单元1008'}}}
+INFO - 2026-06-23 19:45:40,081 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"crateTime":"2026-06-23 19:45:40","error":"","error_code":"0000","message":"\u63d0\u4ea4\u8ba2\u5355\u6210\u529f","orderNumber":"483347450564966460670","translate_language":"zh-CN","userId":"9587679184472744266"}
+
+INFO - 2026-06-23 19:45:40,082 - apiutil_business.py:178 -[apiutil_business:extract_data] - json提取到参数：{'orderNumber': '483347450564966460670'}
+INFO - 2026-06-23 19:45:40,082 - apiutil_business.py:178 -[apiutil_business:extract_data] - json提取到参数：{'userId': '9587679184472744266'}
+INFO - 2026-06-23 19:45:40,083 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'eq': {'message': '提交订单成功'}}]
+INFO - 2026-06-23 19:45:40,083 - assertions.py:68 -[assertions:equal_assert] - 相等断言成功：接口实际结果：{'message': '提交订单成功'}，等于预期结果：{'message': '提交订单成功'}
+INFO - 2026-06-23 19:45:40,083 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,084 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,084 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,097 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：订单支付
+INFO - 2026-06-23 19:45:40,097 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/orderPay
+INFO - 2026-06-23 19:45:40,097 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：post
+INFO - 2026-06-23 19:45:40,097 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：订单支付
+INFO - 2026-06-23 19:45:40,097 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/json;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,097 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,097 - sendrequest.py:109 -[sendrequest:run_main] - 请求参数：{'json': {'orderNumber': '483347450564966460670', 'userId': '9587679184472744266', 'timeStamp': '1782215140'}}
+INFO - 2026-06-23 19:45:40,106 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"createTime":"2026-06-23 19:45:40","error":"","error_code":"0000","message":"\u8ba2\u5355\u652f\u4ed8\u6210\u529f","translate_language":"zh-CN"}
+
+INFO - 2026-06-23 19:45:40,106 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'eq': {'message': '订单支付成功'}}]
+INFO - 2026-06-23 19:45:40,106 - assertions.py:68 -[assertions:equal_assert] - 相等断言成功：接口实际结果：{'message': '订单支付成功'}，等于预期结果：{'message': '订单支付成功'}
+INFO - 2026-06-23 19:45:40,106 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,106 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,108 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,111 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：校验订单状态
+INFO - 2026-06-23 19:45:40,111 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/checkOrderStatus
+INFO - 2026-06-23 19:45:40,111 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：post
+INFO - 2026-06-23 19:45:40,111 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：校验商品订单状态
+INFO - 2026-06-23 19:45:40,111 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/json;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,111 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,111 - sendrequest.py:109 -[sendrequest:run_main] - 请求参数：{'json': {'orderNumber': '483347450564966460670', 'timeStamp': '1782215140'}}
+INFO - 2026-06-23 19:45:40,114 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"error":"","error_code":"","queryTime":"2026-06-23 19:45:40","status":"0","translate_language":"zh-CN"}
+
+INFO - 2026-06-23 19:45:40,114 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'eq': {'status': '0'}}]
+INFO - 2026-06-23 19:45:40,114 - assertions.py:68 -[assertions:equal_assert] - 相等断言成功：接口实际结果：{'status': '0'}，等于预期结果：{'status': '0'}
+INFO - 2026-06-23 19:45:40,114 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,114 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,115 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+ERROR - 2026-06-23 19:45:40,117 - readyaml.py:112 -[readyaml:get_extract_yaml] - 【extract.yaml】没有找到：cookie,--'cookie'
+ERROR - 2026-06-23 19:45:40,117 - readyaml.py:112 -[readyaml:get_extract_yaml] - 【extract.yaml】没有找到：cookie,--'cookie'
+INFO - 2026-06-23 19:45:40,117 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：商品列表
+INFO - 2026-06-23 19:45:40,117 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/goodsList
+INFO - 2026-06-23 19:45:40,117 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：Get
+INFO - 2026-06-23 19:45:40,119 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：获取商品列表
+INFO - 2026-06-23 19:45:40,119 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'token': 'None'}
+INFO - 2026-06-23 19:45:40,119 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,119 - sendrequest.py:112 -[sendrequest:run_main] - 请求参数：{'params': {'msgType': 'getHandsetListOfCust', 'page': 1, 'size': 20}}
+INFO - 2026-06-23 19:45:40,121 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"api_info":"today:21 max:10000 all[90=21+33+36];expires:2030-12-31","cache":0,"error_code":"0000","goodsList":[{"goodsId":"18382788819","goods_count":"233","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/bcf848aa71c6389607ae7a84b70f1543.jpeg","goods_name":"\u30102\u4ef6\u5957\u3011\u5957\u88c5\u79cb\u51ac\u65b0\u6b3e\u4eff\u736d\u5154\u6bdb\u9489\u73e0\u76ae\u8349\u6bdb\u6bdb\u77ed\u5916\u5957\u52a0\u539a\u5927\u8863\u5973\u88c5","original_price":"","unit_price":"\uffe599.00"},{"goodsId":"33809635011","goods_count":"521","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/176019babfdecffa1d9f98f40b7e99b4.jpeg","goods_name":"\u597d\u5947\u5c0f\u68ee\u6797\u5fc3\u94bb\u88c5\u7eb8\u5c3f\u88e4M22\u62c9\u62c9\u88e4L18/XL14\u8d85\u8584\u900f\u6c14\u88e4\u578b\u5c3f\u4e0d\u6e7f 1\u4ef6\u88c5","original_price":"","unit_price":"\uffe5108.00"},{"goodsId":"56996760797","goods_count":"1181","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/efb5db42397550bffd3211ca6f197498.jpeg","goods_name":"\u51bb\u5e72\u9e21\u5c0f\u80f8\u6574\u5757\u589e\u80a5\u8425\u517b\u53d1\u816e\u72d7\u72d7\u96f6\u98df\u65b0\u624b\u517b\u732b\u96f6\u98df\u5e7c\u732b\u96f6\u98df100g","original_price":"","unit_price":"\uffe517.80"},{"goodsId":"82193785267","goods_count":"3000+","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/efb5db42397550bffd3211ca6f197498.jpeg","goods_name":"\u3010\u81ea\u8425\u3011ISB\u4f0a\u73ca\u5a1c\u610f\u5927\u5229\u6c34\u679c\u7cfb\u5217\u5ba0\u7269\u72ac\u732b\u6c90\u6d74\u9732\u9664\u81ed\u9999\u6ce2\u62a4\u6bdb\u7d20","original_price":"","unit_price":"\uffe5650.00"},{"goodsId":"74190550836","goods_count":"1000+","goods_image":"https://omsproductionimg.yangkeduo.com/images/2017-12-12/efb5db42397550bffd3211ca6f197498.jpeg","goods_name":"\u3010\u65b0\u54c1\u96f60CM\u5d4c\u5165\u5f0f\u3011\u6d77\u5c14\u7535\u51b0\u7bb1410L\u5bb6\u7528\u6cd5\u5f0f\u56db\u95e8\u591a\u95e8\u5b98\u65b9\u6b63\u54c1","original_price":"","unit_price":"\uffe55746.00"}],"reason":"","request_id":"request_id","secache":"c98b29872e8a4b28859db207944ba817","secache_date":"2026-06-23 19:37:24","secache_time":1782214644000,"translate_language":"zh-CN"}
+
+INFO - 2026-06-23 19:45:40,121 - apiutil.py:193 -[apiutil:extract_data_list] - json提取到参数：{'goodsId': ['18382788819', '33809635011', '56996760797', '82193785267', '74190550836']}
+INFO - 2026-06-23 19:45:40,121 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'error_code': '0000'}}]
+INFO - 2026-06-23 19:45:40,122 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【0000】,实际结果【0000】
+INFO - 2026-06-23 19:45:40,122 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,122 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,122 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,132 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：商品详情
+INFO - 2026-06-23 19:45:40,132 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/productDetail
+INFO - 2026-06-23 19:45:40,132 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：post
+INFO - 2026-06-23 19:45:40,132 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：获取商品详情
+INFO - 2026-06-23 19:45:40,132 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/json;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,132 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,132 - sendrequest.py:109 -[sendrequest:run_main] - 请求参数：{'json': {'pro_id': '18382788819,33809635011,56996760797,82193785267,74190550836', 'page': 1, 'size': 20}}
+INFO - 2026-06-23 19:45:40,135 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"error":"\u4e0d\u5b58\u5728\u8be5\u5546\u54c1","error_code":"4000","goodsId":"","item":{},"secache_date":"2026-06-23 19:45:40","translate_language":"zh-CN"}
+
+INFO - 2026-06-23 19:45:40,136 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'error_code': '4000'}}]
+INFO - 2026-06-23 19:45:40,136 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【4000】,实际结果【4000】
+INFO - 2026-06-23 19:45:40,136 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,136 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,137 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,139 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：提交订单
+INFO - 2026-06-23 19:45:40,139 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/placeAnOrder
+INFO - 2026-06-23 19:45:40,139 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：post
+INFO - 2026-06-23 19:45:40,139 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：提交订单
+INFO - 2026-06-23 19:45:40,139 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/json;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,139 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,140 - sendrequest.py:109 -[sendrequest:run_main] - 请求参数：{'json': {'goods_id': '18382788819', 'number': 2, 'propertyChildIds': '2:9', 'inviter_id': '127839112', 'price': '128', 'freight_insurance': '0.0', 'discount_code': '002399', 'consignee_info': {'name': '张三', 'phone': 13800000000, 'address': '北京市海淀区西三环北路74号院4栋3单元1008'}}}
+INFO - 2026-06-23 19:45:40,142 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"crateTime":"2026-06-23 19:45:40","error":"","error_code":"0000","message":"\u63d0\u4ea4\u8ba2\u5355\u6210\u529f","orderNumber":"475108591981825766863","translate_language":"zh-CN","userId":"9587679184472744266"}
+
+INFO - 2026-06-23 19:45:40,142 - apiutil.py:164 -[apiutil:extract_data] - 提取接口的返回值：
+INFO - 2026-06-23 19:45:40,143 - apiutil.py:164 -[apiutil:extract_data] - 提取接口的返回值：
+INFO - 2026-06-23 19:45:40,143 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'eq': {'message': '提交订单成功'}}, {'eq': {'error_code': '0000'}}]
+INFO - 2026-06-23 19:45:40,143 - assertions.py:68 -[assertions:equal_assert] - 相等断言成功：接口实际结果：{'message': '提交订单成功'}，等于预期结果：{'message': '提交订单成功'}
+INFO - 2026-06-23 19:45:40,143 - assertions.py:68 -[assertions:equal_assert] - 相等断言成功：接口实际结果：{'error_code': '0000'}，等于预期结果：{'error_code': '0000'}
+INFO - 2026-06-23 19:45:40,143 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,145 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,145 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,158 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：订单支付
+INFO - 2026-06-23 19:45:40,159 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/coupApply/cms/orderPay
+INFO - 2026-06-23 19:45:40,159 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：post
+INFO - 2026-06-23 19:45:40,159 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：订单支付
+INFO - 2026-06-23 19:45:40,159 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/json;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,159 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,159 - sendrequest.py:109 -[sendrequest:run_main] - 请求参数：{'json': {'orderNumber': '475108591981825766863', 'userId': '9587679184472744266', 'timeStamp': '1782215140'}}
+INFO - 2026-06-23 19:45:40,167 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"createTime":"2026-06-23 19:45:40","error":"","error_code":"0000","message":"\u8ba2\u5355\u652f\u4ed8\u6210\u529f","translate_language":"zh-CN"}
+
+INFO - 2026-06-23 19:45:40,167 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'message': '订单支付成功'}}, {'contains': {'error_code': '0000'}}]
+INFO - 2026-06-23 19:45:40,167 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【订单支付成功】,实际结果【订单支付成功】
+INFO - 2026-06-23 19:45:40,168 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【0000】,实际结果【0000】
+INFO - 2026-06-23 19:45:40,168 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,168 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,169 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,172 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：新增用户
+INFO - 2026-06-23 19:45:40,172 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/addUser
+INFO - 2026-06-23 19:45:40,172 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:45:40,172 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：正常新增用户
+INFO - 2026-06-23 19:45:40,173 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,173 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,173 - sendrequest.py:106 -[sendrequest:run_main] - 请求参数：{'data': {'username': 'testadduser', 'password': 'tset6789890', 'role_id': 123456789, 'dates': '2023-12-31', 'phone': 13800000000, 'token': '4d9CB60B4c6989df8BdfDBBFdf3C7'}}
+INFO - 2026-06-23 19:45:40,175 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"error_code":null,"msg":"\u65b0\u589e\u6210\u529f","msg_code":200}
+
+INFO - 2026-06-23 19:45:40,175 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'status_code': 200}}, {'contains': {'msg': '新增成功'}}]
+INFO - 2026-06-23 19:45:40,175 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【新增成功】,实际结果【新增成功】
+INFO - 2026-06-23 19:45:40,175 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,175 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,177 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,178 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：新增用户
+INFO - 2026-06-23 19:45:40,178 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/addUser
+INFO - 2026-06-23 19:45:40,178 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:45:40,178 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：无效新增·缺少token
+INFO - 2026-06-23 19:45:40,179 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,179 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,179 - sendrequest.py:106 -[sendrequest:run_main] - 请求参数：{'data': {'username': 'testadduser', 'password': 'tset6789890', 'role_id': 123456789, 'dates': '2023-12-31', 'phone': 13800000000, 'token': None}}
+INFO - 2026-06-23 19:45:40,181 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"msg":"\u65b0\u589e\u5931\u8d25","msg_code":9001}
+
+INFO - 2026-06-23 19:45:40,181 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'status_code': 200}}, {'contains': {'msg': '新增失败'}}]
+INFO - 2026-06-23 19:45:40,181 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【新增失败】,实际结果【新增失败】
+INFO - 2026-06-23 19:45:40,182 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,182 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,182 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,184 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：新增用户
+INFO - 2026-06-23 19:45:40,184 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/addUser
+INFO - 2026-06-23 19:45:40,184 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:45:40,184 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：无效新增·缺少必填参数username
+INFO - 2026-06-23 19:45:40,184 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,184 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,184 - sendrequest.py:106 -[sendrequest:run_main] - 请求参数：{'data': {'password': 'tset6789890', 'role_id': 123456789, 'dates': '2023-12-31', 'phone': 13800000000, 'token': None}}
+INFO - 2026-06-23 19:45:40,205 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"msg":"\u65b0\u589e\u5931\u8d25","msg_code":9001}
+
+INFO - 2026-06-23 19:45:40,206 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'status_code': 200}}, {'contains': {'msg': '新增失败'}}]
+INFO - 2026-06-23 19:45:40,206 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【新增失败】,实际结果【新增失败】
+INFO - 2026-06-23 19:45:40,206 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,206 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,207 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,208 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：新增用户
+INFO - 2026-06-23 19:45:40,208 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/addUser
+INFO - 2026-06-23 19:45:40,208 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:45:40,208 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：无效新增·缺少必填参数role_id
+INFO - 2026-06-23 19:45:40,208 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,208 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,208 - sendrequest.py:106 -[sendrequest:run_main] - 请求参数：{'data': {'username': 'testadduser', 'password': 'tset6789890', 'dates': '2023-12-31', 'phone': 13800000000, 'token': None}}
+INFO - 2026-06-23 19:45:40,210 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"msg":"\u65b0\u589e\u5931\u8d25","msg_code":9001}
+
+INFO - 2026-06-23 19:45:40,211 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'status_code': 200}}, {'contains': {'msg': '新增失败'}}]
+INFO - 2026-06-23 19:45:40,211 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【新增失败】,实际结果【新增失败】
+INFO - 2026-06-23 19:45:40,211 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,211 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,212 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,213 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：修改用户
+INFO - 2026-06-23 19:45:40,213 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/updateUser
+INFO - 2026-06-23 19:45:40,213 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:45:40,213 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：正常修改用户信息
+INFO - 2026-06-23 19:45:40,213 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,214 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,214 - sendrequest.py:106 -[sendrequest:run_main] - 请求参数：{'data': {'username': 'testadduser', 'password': 'tset6789#$123', 'role_id': 89588181111112343, 'dates': '2023-12-31', 'phone': 13800000000}}
+INFO - 2026-06-23 19:45:40,216 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"error_code":null,"msg":"\u66f4\u65b0\u6210\u529f","msg_code":200}
+
+INFO - 2026-06-23 19:45:40,217 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'status_code': 200}}, {'contains': {'msg': '更新成功'}}]
+INFO - 2026-06-23 19:45:40,217 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【更新成功】,实际结果【更新成功】
+INFO - 2026-06-23 19:45:40,217 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,217 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,218 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,218 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：删除用户
+INFO - 2026-06-23 19:45:40,220 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/deleteUser
+INFO - 2026-06-23 19:45:40,220 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:45:40,220 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：有效删除用户
+INFO - 2026-06-23 19:45:40,220 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,220 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,220 - sendrequest.py:106 -[sendrequest:run_main] - 请求参数：{'data': {'user_id': 123839387391912}}
+INFO - 2026-06-23 19:45:40,222 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"error_code":null,"msg":"\u5220\u9664\u6210\u529f!","msg_code":200}
+
+INFO - 2026-06-23 19:45:40,222 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'msg': '删除成功'}}]
+INFO - 2026-06-23 19:45:40,222 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【删除成功】,实际结果【删除成功!】
+INFO - 2026-06-23 19:45:40,222 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,223 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,223 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,225 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：删除用户
+INFO - 2026-06-23 19:45:40,225 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/deleteUser
+INFO - 2026-06-23 19:45:40,225 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:45:40,225 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：无效删除用户·userid不存在
+INFO - 2026-06-23 19:45:40,225 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,225 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,225 - sendrequest.py:106 -[sendrequest:run_main] - 请求参数：{'data': {'user_id': 1238393873922}}
+INFO - 2026-06-23 19:45:40,227 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"msg":"\u5220\u9664\u5931\u8d25\uff0c\u7528\u6237id\u4e0d\u5b58\u5728!","msg_code":9001}
+
+INFO - 2026-06-23 19:45:40,227 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'msg': '删除失败'}}]
+INFO - 2026-06-23 19:45:40,227 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【删除失败】,实际结果【删除失败，用户id不存在!】
+INFO - 2026-06-23 19:45:40,228 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,228 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,228 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,229 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：删除用户
+INFO - 2026-06-23 19:45:40,229 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/deleteUser
+INFO - 2026-06-23 19:45:40,230 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:45:40,230 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：无效删除用户·userid为空
+INFO - 2026-06-23 19:45:40,230 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,230 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,230 - sendrequest.py:106 -[sendrequest:run_main] - 请求参数：{'data': {'user_id': 1238393873922}}
+INFO - 2026-06-23 19:45:40,232 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"msg":"\u5220\u9664\u5931\u8d25\uff0c\u7528\u6237id\u4e0d\u5b58\u5728!","msg_code":9001}
+
+INFO - 2026-06-23 19:45:40,232 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'msg': '删除失败'}}]
+INFO - 2026-06-23 19:45:40,232 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【删除失败】,实际结果【删除失败，用户id不存在!】
+INFO - 2026-06-23 19:45:40,232 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,233 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,233 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,235 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：删除用户
+INFO - 2026-06-23 19:45:40,235 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/deleteUser
+INFO - 2026-06-23 19:45:40,235 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:45:40,235 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：无效删除用户·缺少必填参数
+INFO - 2026-06-23 19:45:40,235 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,235 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,237 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"msg":"\u5220\u9664\u5931\u8d25\uff0c\u7528\u6237id\u4e0d\u5b58\u5728!","msg_code":9001}
+
+INFO - 2026-06-23 19:45:40,237 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'msg': '删除失败'}}]
+INFO - 2026-06-23 19:45:40,237 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【删除失败】,实际结果【删除失败，用户id不存在!】
+INFO - 2026-06-23 19:45:40,237 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,238 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------
+INFO - 2026-06-23 19:45:40,238 - conftest.py:20 -[conftest:start_test_and_end] - -------------接口测试开始--------------
+INFO - 2026-06-23 19:45:40,240 - sendrequest.py:97 -[sendrequest:run_main] - 接口名称：用户查询
+INFO - 2026-06-23 19:45:40,240 - sendrequest.py:98 -[sendrequest:run_main] - 请求地址：http://127.0.0.1:8787/dar/user/queryUser
+INFO - 2026-06-23 19:45:40,240 - sendrequest.py:99 -[sendrequest:run_main] - 请求方式：POST
+INFO - 2026-06-23 19:45:40,240 - sendrequest.py:100 -[sendrequest:run_main] - 测试用例名称：有效查询用户
+INFO - 2026-06-23 19:45:40,240 - sendrequest.py:101 -[sendrequest:run_main] - 请求头：{'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}
+INFO - 2026-06-23 19:45:40,240 - sendrequest.py:102 -[sendrequest:run_main] - Cookie：None
+INFO - 2026-06-23 19:45:40,240 - sendrequest.py:106 -[sendrequest:run_main] - 请求参数：{'data': {'user_id': 123839387391912}}
+INFO - 2026-06-23 19:45:40,243 - sendrequest.py:70 -[sendrequest:send_request] - 接口返回信息：{"error_code":null,"msg":"\u67e5\u8be2\u6210\u529f!","msg_code":200}
+
+INFO - 2026-06-23 19:45:40,243 - assertions.py:170 -[assertions:assert_result] - yaml文件预期结果：[{'contains': {'msg': '查询成功'}}, {'eq': {'msg_code': 200}}]
+INFO - 2026-06-23 19:45:40,243 - assertions.py:45 -[assertions:contains_assert] - 字符串包含断言成功：预期结果【查询成功】,实际结果【查询成功!】
+INFO - 2026-06-23 19:45:40,243 - assertions.py:68 -[assertions:equal_assert] - 相等断言成功：接口实际结果：{'msg_code': 200}，等于预期结果：{'msg_code': 200}
+INFO - 2026-06-23 19:45:40,243 - assertions.py:198 -[assertions:assert_result] - 测试成功
+INFO - 2026-06-23 19:45:40,244 - conftest.py:22 -[conftest:start_test_and_end] - -------------接口测试结束--------------

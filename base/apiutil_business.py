@@ -1,15 +1,17 @@
+import ast
+import json
+import re
+import traceback
+from json.decoder import JSONDecodeError
+
 from common.sendrequest import SendRequest
 from common.readyaml import ReadYamlData
 from common.recordlog import logs
 from conf.operationConfig import OperationConfig
 from common.assertions import Assertions
-from common.debugtalk import DebugTalk
+from common.debugtalk import DebugTalk, ALLOWED_FUNCTIONS
 import allure
-import json
 import jsonpath
-import re
-import traceback
-from json.decoder import JSONDecodeError
 
 assert_res = Assertions()
 
@@ -49,6 +51,10 @@ class RequestBase(object):
                 # 函数里的参数
                 func_params = ref_all_params[ref_all_params.index("(") + 1:ref_all_params.index(")")]
                 # 传入替换的参数获取对应的值,*func_params按,分割重新得到一个字符串
+                # 安全检查：只允许调用白名单中的函数
+                if func_name not in ALLOWED_FUNCTIONS:
+                    logs.error(f'YAML 中调用了未授权的函数: {func_name}')
+                    raise ValueError(f'函数 "{func_name}" 不在白名单中，禁止在 YAML 中调用')
                 extract_data = getattr(DebugTalk(), func_name)(*func_params.split(',') if func_params else "")
                 if extract_data and isinstance(extract_data, list):
                     extract_data = ','.join(e for e in extract_data)
@@ -81,9 +87,10 @@ class RequestBase(object):
             header = self.replace_load(case_info["baseInfo"]["header"])
             allure.attach(str(header), '请求头信息', allure.attachment_type.TEXT)
             try:
-                cookie = self.replace_load(case_info["baseInfo"]["cookies"])
+                cookie_str = self.replace_load(case_info["baseInfo"]["cookies"])
+                cookie = ast.literal_eval(cookie_str) if isinstance(cookie_str, str) else cookie_str
                 allure.attach(str(cookie), 'Cookie', allure.attachment_type.TEXT)
-            except:
+            except (KeyError, ValueError, SyntaxError):
                 pass
             for tc in case_info["testCase"]:
                 case_name = tc.pop("case_name")
@@ -91,8 +98,8 @@ class RequestBase(object):
                 # 断言结果解析替换
                 val = self.replace_load(tc.get('validation'))
                 tc['validation'] = val
-                # 字符串形式的列表转换为list类型
-                validation = eval(tc.pop('validation'))
+                # 字符串形式的列表转换为list类型（使用 ast.literal_eval 替代 eval）
+                validation = ast.literal_eval(tc.pop('validation'))
                 allure_validation = str([str(list(i.values())) for i in validation])
                 allure.attach(allure_validation, "预期结果", allure.attachment_type.TEXT)
                 extract = tc.pop('extract', None)
@@ -197,5 +204,5 @@ class RequestBase(object):
                         extract_date = {key: "未提取到数据，该接口返回结果可能为空"}
                     logs.info('json提取到参数：%s' % extract_date)
                     self.read.write_yaml_data(extract_date)
-        except:
-            logs.error('接口返回值提取异常，请检查yaml文件extract_list表达式是否正确！')
+        except (jsonpath.JSONPathError, JSONDecodeError, re.error, KeyError, TypeError, AttributeError) as e:
+            logs.error(f'接口返回值提取异常: {e}，请检查yaml文件extract_list表达式是否正确！')
