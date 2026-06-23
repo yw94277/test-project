@@ -1,10 +1,22 @@
-import yaml
-import traceback
 import os
+import threading
+import traceback
+
+import yaml
 
 from common.recordlog import logs
 from conf.operationConfig import OperationConfig
 from conf.setting import FILE_PATH
+
+
+def get_worker_id() -> str:
+    """获取当前 pytest-xdist worker ID"""
+    return os.environ.get("PYTEST_XDIST_WORKER", "master")
+
+
+def _using_xdist():
+    """检测是否在 pytest-xdist 并发模式下运行"""
+    return os.environ.get("PYTEST_XDIST_WORKER") is not None
 
 
 def get_testcase_yaml(file):
@@ -59,9 +71,15 @@ class ReadYamlData:
         """
         写入数据需为dict，allow_unicode=True表示写入中文，sort_keys按顺序写入
         写入YAML文件数据,主要用于接口关联
+        并发模式下写入 worker 隔离的 extract 文件，避免数据串扰
         :param value: 写入数据，必须用dict
         :return:
         """
+        if _using_xdist():
+            from common.isolated_data import IsolatedExtractStore
+            store = IsolatedExtractStore()
+            store.write(value)
+            return
 
         file = None
         file_path = FILE_PATH['EXTRACT']
@@ -91,9 +109,20 @@ class ReadYamlData:
     def get_extract_yaml(self, node_name, second_node_name=None):
         """
         用于读取接口提取的变量值
+        并发模式下从 worker 隔离的 extract 文件读取
         :param node_name:
         :return:
         """
+        # xdist 模式下使用隔离存储读取
+        if _using_xdist():
+            from common.isolated_data import IsolatedExtractStore
+            store = IsolatedExtractStore()
+            result = store.read(node_name, second_node_name)
+            if result is not None:
+                return result
+            logs.error(f"【extract_{get_worker_id()}.yaml】没有找到：{node_name}")
+            return None   # xdist 模式下不走旧路径
+
         if os.path.exists(FILE_PATH['EXTRACT']):
             pass
         else:
@@ -104,6 +133,9 @@ class ReadYamlData:
         try:
             with open(FILE_PATH['EXTRACT'], 'r', encoding='utf-8') as rf:
                 ext_data = yaml.safe_load(rf)
+                if ext_data is None:
+                    logs.error(f"【extract.yaml】文件为空")
+                    return None
                 if second_node_name is None:
                     return ext_data[node_name]
                 else:

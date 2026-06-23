@@ -4,6 +4,7 @@ import time
 import pytest
 
 from common.readyaml import ReadYamlData
+from common.isolated_data import IsolatedExtractStore
 from base.removefile import remove_file
 from common.dingRobot import send_dd_msg
 from conf.setting import dd_msg
@@ -19,6 +20,8 @@ def clear_extract():
     warnings.simplefilter('ignore', ResourceWarning)
 
     yfd.clear_yaml_data()
+    # 同时清理所有 worker 的隔离 extract 文件
+    IsolatedExtractStore.clear_all()
     remove_file("./report/temp", ['json', 'txt', 'attach', 'properties'])
 
 

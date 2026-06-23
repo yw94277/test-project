@@ -10,6 +10,7 @@ from base.generateId import m_id, c_id
 class TestEBusinessScenario:
 
     @allure.story(next(c_id) + '商品列表到下单支付流程')
+    @pytest.mark.serial
     @pytest.mark.parametrize('case_info', get_testcase_yaml('./testcase/Business interface/BusinessScenario.yml'))
     def test_business_scenario(self, case_info):
         allure.dynamic.title(case_info['baseInfo']['api_name'])
