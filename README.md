@@ -1,124 +1,106 @@
-# 基于 Pytest + Requests 的接口自动化测试框架
+# Test-Automation-Framework
 
-在原接口自动化测试框架基础上，围绕**安全性、可维护性、多环境、并发执行、CI/CD** 进行二次优化。
+基于 **Pytest + Requests + YAML 数据驱动 + Flask Mock Server** 的接口自动化测试框架。
 
 ## 技术栈
 
-- **Python 3.12** + **Pytest** 测试框架
-- **YAML** 数据驱动测试
-- **Requests** HTTP 请求
-- **Allure** 测试报告
-- **Flask** Mock 服务
-- **GitHub Actions** CI/CD
+`Python 3.12` `Pytest 8.3` `Requests` `YAML` `Allure` `jsonschema` `Flask` `pytest-xdist` `jsonpath-ng`
 
-## 项目结构
+## 核心能力
+
+- **YAML 数据驱动** — 用例与代码分离，一个 YAML 文件定义接口和多个测试用例
+- **Schema 前置校验** — 基于 jsonschema 在加载阶段拦截格式错误（必填字段/枚举/类型/语法）
+- **统一请求层** — HttpClient 封装 Session 复用、超时配置、敏感字段脱敏、异常分类
+- **11 种断言类型** — status_code / eq / not_eq / contains / exists / type / length_gt / in / regex / response_time_lt / json_schema，失败时汇总展示接口名、用例名、JSONPath、expected、actual
+- **Allure 报告（6 step）** — 接口信息→用例信息→请求→响应→提取→断言，每步附加脱敏附件；代码层已接入 Allure step 与附件，报告效果可通过 `--alluredir` 生成后查看
+- **Mock 异常场景** — 9 个 `/mock/*` 路由覆盖异常状态码、慢响应、空响应、非JSON，以及用于手动验证的超时场景
+- **变量热加载** — YAML 中通过 `${func()}` 调用 29 个白名单函数（时间戳/加密/随机值/CSV）
+- **多环境 + 并发** — TEST_ENV 环境切换，pytest-xdist 并发 + 数据隔离
+
+## 架构
 
 ```
-├── base/              基础层 — 请求执行、YAML 解析、白名单函数调用
-├── common/            公共层 — HTTP 请求、断言、数据隔离、数据库连接
-├── conf/              配置层 — 多环境配置、全局设置
-├── testcase/          测试用例 — YAML 数据驱动的接口测试
-├── mock_server/       Flask Mock API 服务
-├── data/              测试数据 (YAML/CSV/JSON)
-├── report/            测试报告 + extract 隔离文件
-├── docs/              优化记录 + 面试 Q&A
-├── run.py             测试入口
-├── conftest.py        全局 Fixture
-└── pytest.ini         Pytest 配置
+YAML 用例文件
+  │
+  ├─ readyaml.py: yaml.safe_load → CaseValidator(jsonschema) 校验 → 数据展平
+  │
+  └─ pytest parametrize → RequestBase.specification_yaml()
+       │
+       ├─ [Step 1] 接口基础信息 → Allure 附件
+       ├─ [Step 2] 测试用例信息 → Allure 附件
+       ├─ YAML 变量替换 → DebugTalk 白名单函数
+       ├─ [Step 3] 发送请求 → HttpClient (Session/脱敏/超时/异常)
+       ├─ [Step 4] 响应结果 → 解析 + Allure 附件
+       ├─ [Step 5] 提取关联数据 → extract.yaml
+       └─ [Step 6] 执行断言 → 11 种断言 → 失败汇总
 ```
 
-## 原框架存在的问题
+> **超时说明：** HttpClient 自身默认 `REQUEST_TIMEOUT=10` 秒；当前 YAML 主链路通过 `SendRequest.run_main()` 显式传入 `API_TIMEOUT=60` 秒以保持向后兼容。
 
-| # | 问题 | 影响 |
-|---|------|------|
-| 1 | 部分请求方法返回类型不一致 | get/post 返回 dict，run_main 返回 Response |
-| 2 | 业务场景执行方法循环提前 return | 多步骤场景只执行第一步 |
-| 3 | 动态参数解析使用 `eval()` | 任意代码执行风险 |
-| 4 | `apiutil.py` 与 `apiutil_business.py` 重复代码 | 维护成本高 |
-| 5 | `extract.yaml` 全局共享 | xdist 并发执行数据串扰 |
-| 6 | 环境配置硬编码 | 不便于多环境切换 |
+## YAML 用例示例
 
-## 优化点总览
+```yaml
+- baseInfo:
+    api_name: 用户登录
+    url: /dar/user/login
+    method: post
+    header:
+      Content-Type: application/x-www-form-urlencoded;charset=UTF-8
+  testCase:
+    - case_name: 登录成功
+      data:
+        user_name: test01
+        passwd: admin123
+      validation:
+        - status_code: 200
+        - eq: { "$.msg": "登录成功" }
+        - response_time_lt: 2000
+      extract:
+        token: $.token
+```
 
-| 优化项 | 说明 |
-|--------|------|
-| **安全修复** | `eval()` → `ast.literal_eval()` + 函数白名单；裸 `except:` → 具体异常 |
-| **代码去重** | 合并 apiutil，统一 `RequestBase`，新增 `specification_yaml_scenario()` |
-| **多环境** | `config.ini` 分区 [dev]/[staging]/[prod] + `TEST_ENV` 环境变量 |
-| **并发隔离** | Worker 级 `extract_{gw}.yaml` 文件，解决 xdist 数据串扰 |
-| **pytest 配置** | `strict-markers`、`xfail_strict`、marker 体系 |
-| **CI/CD** | GitHub Actions 自动启动 mock server + 执行测试 |
-
-## 快速开始
-
-### 1. 安装依赖
+## 运行方式
 
 ```bash
+# 安装依赖
 uv sync
-cd mock_server/api_server && uv sync && cd ../..
+
+# 静态验收，不需要启动 Mock Server
+uv run python tools/verify_schema.py      # 10/10
+uv run python tools/verify_assertions.py  # 22/22
+uv run pytest --collect-only -q           # 28 collected
+
+# 启动 Mock Server（终端 1）
+cd mock_server/api_server && uv run python base/flask_service.py
+
+# 运行 Mock 异常场景（终端 2）
+uv run pytest "testcase/MockException/" -v --tb=short  # 7 passed, 2 skipped
+
+# 生成 Allure 报告
+python run.py
 ```
 
-### 2. 启动 Mock Server
+## 验收结果
 
-```bash
-cd mock_server/api_server
-uv run flask --app base.flask_service:api run --host 127.0.0.1 --port 8787
-```
-
-### 3. 运行测试
-
-```bash
-# 全量测试
-uv run pytest -s -v
-
-# 并发执行（跳过有数据依赖的用例）
-uv run pytest -n 2 -m "not serial" -s -v
-
-# 按标记分组执行
-uv run pytest -m "smoke" -s -v
-```
-
-### 4. 切换环境
-
-```bash
-# Windows PowerShell
-$env:TEST_ENV="staging"
-uv run pytest -s -v
-
-# Linux/Mac
-TEST_ENV=staging uv run pytest -s -v
-```
-
-### 5. 生成 Allure 报告
-
-```bash
-uv run python run.py
-```
-
-## 并发执行说明
-
-框架通过 **worker 级 extract 文件隔离** 支持 pytest-xdist 并发执行：
-
-- 每个 worker 生成独立的 `report/extract/extract_{gw}.yaml`
-- 标记 `@pytest.mark.serial` 的测试类（存在跨用例数据依赖）在并发时跳过
-- 使用 `-m "not serial"` 过滤后执行无依赖用例
+| 验收项 | 结果 |
+|---|---|
+| YAML Schema 校验 | **10/10** |
+| 断言引擎 | **22/22** |
+| 全项目用例收集 | **28 collected** |
+| MockException 实测 | **7 passed, 2 skipped** |
 
 ## 项目亮点
 
-1. **安全性**：去掉 `eval()`，改成安全解析和函数白名单
-2. **可维护性**：合并重复工具类，统一 `RequestBase`
-3. **数据驱动**：YAML 管理接口用例，测试数据和代码分离
-4. **并发稳定性**：worker 级 extract 文件隔离
-5. **工程化**：多环境、marker 分组、GitHub Actions 自动执行
+1. **Schema 前置校验** — jsonschema 拦截格式错误，避免无效用例进入执行阶段
+2. **统一请求层** — Session 复用、超时配置、敏感字段脱敏、异常分类
+3. **11 种断言 + 失败汇总** — 失败时输出接口名/用例名/JSONPath/expected/actual
+4. **Allure 6 step 报告** — 请求/响应/提取/断言结构化附件，脱敏保护敏感信息
+5. **Mock 异常场景全覆盖** — 9 个路由覆盖常见 HTTP 异常和边界情况
+6. **工程化能力** — 多环境切换、xdist 并发隔离、YAML 函数白名单、日志滚动清理
 
-## 后续优化方向
+## 后续优化
 
-- 连接池化（MySQL/ClickHouse 连接复用）
-- 结构化日志（Trace ID 贯穿请求生命周期）
-- 失败重试机制（pytest-rerunfailures）
-- 自定义异常体系
-
-## 相关文档
-
-- [优化记录](docs/OPTIMIZATION_NOTES.md)
-- [面试 Q&A](docs/INTERVIEW_QA.md)
+- 非 JSON 字符串 body 的敏感信息正则脱敏
+- `jsonpath` → `jsonpath-ng` 迁移
+- 超时配置入口统一化，支持 YAML 单用例覆盖 timeout
+- 补充 CI/CD 集成示例

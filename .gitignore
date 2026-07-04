@@ -1,6 +1,19 @@
-
 *.pyc
-/common/__pycache__
+/__pycache__/
 /.idea
-*.pyc
 /report/temp
+
+# Python cache
+__pycache__/
+.pytest_cache/
+
+# Runtime logs and reports
+logs/
+report/
+
+# Runtime extract data
+extract.yaml
+extract_*.yaml
+
+# Local review docs
+FINAL_REVIEW.md
