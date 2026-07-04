@@ -4,6 +4,7 @@ import traceback
 
 import yaml
 
+from common.case_validator import CaseValidator, CaseValidationError
 from common.recordlog import logs
 from conf.operationConfig import OperationConfig
 from conf.setting import FILE_PATH
@@ -20,25 +21,70 @@ def _using_xdist():
 
 
 def get_testcase_yaml(file):
+    """
+    读取并校验 YAML 测试用例文件。
+
+    流程：
+      1. 使用 yaml.safe_load 加载文件
+      2. 调用 CaseValidator 校验格式合法性
+      3. 根据数据长度决定返回格式（单接口 / 业务场景）
+
+    :param file: YAML 文件路径
+    :return: list — 单接口格式返回 [[base_info, ts], ...]，业务场景格式返回原始 list
+    """
     testcase_list = []
     try:
         with open(file, 'r', encoding='utf-8') as f:
             data = yaml.safe_load(f)
-            if len(data) <= 1:
-                yam_data = data[0]
-                base_info = yam_data.get('baseInfo')
-                for ts in yam_data.get('testCase'):
-                    param = [base_info, ts]
-                    testcase_list.append(param)
-                return testcase_list
-            else:
-                return data
-    except UnicodeDecodeError:
-        logs.error(f"[{file}]文件编码格式错误，--尝试使用utf-8编码解码YAML文件时发生了错误，请确保你的yaml文件是UTF-8格式！")
-    except FileNotFoundError:
+
+        # ── 基本类型检查 ──
+        if data is None or not isinstance(data, list):
+            logs.error(
+                f"\n{'=' * 60}\n"
+                f"YAML 用例格式校验失败\n"
+                f"{'=' * 60}\n"
+                f"  文件: {file}\n"
+                f"  原因: YAML 文件顶层必须是列表格式（以 '- ' 开头），请检查文件内容\n"
+                f"{'=' * 60}"
+            )
+            raise ValueError(f"YAML 文件格式错误: 顶层必须是列表，请检查文件 {file}")
+
+        # ── 结构化校验 ──
+        CaseValidator().validate(data, file_path=file)
+
+        # ── 数据转换 ──
+        if len(data) <= 1:
+            yam_data = data[0]
+            base_info = yam_data.get('baseInfo')
+            for ts in yam_data.get('testCase'):
+                param = [base_info, ts]
+                testcase_list.append(param)
+            return testcase_list
+        else:
+            return data
+
+    except CaseValidationError:
+        raise
+    except UnicodeDecodeError as e:
+        logs.error(f"[{file}]文件编码格式错误，请确保 YAML 文件编码为 UTF-8")
+        raise RuntimeError(
+            f"YAML 文件编码错误 [{file}]: 请使用 UTF-8 编码保存文件"
+        ) from e
+    except FileNotFoundError as e:
         logs.error(f'[{file}]文件未找到，请检查路径是否正确')
+        raise FileNotFoundError(f"测试用例文件不存在: {file}") from e
+    except yaml.YAMLError as e:
+        logs.error(f"[{file}] YAML 语法错误: {str(e)}")
+        raise RuntimeError(
+            f"YAML 语法错误 [{file}]: {e}"
+        ) from e
+    except ValueError:
+        raise
     except Exception as e:
         logs.error(f'获取【{file}】文件数据时出现未知错误: {str(e)}')
+        raise RuntimeError(
+            f"读取 YAML 文件时发生未知错误 [{file}]: {e}"
+        ) from e
 
 
 class ReadYamlData:

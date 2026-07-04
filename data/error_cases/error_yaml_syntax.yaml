@@ -1,0 +1,15 @@
+# ============================================================
+# 错误示例 4：YAML 语法错误（引用未定义的 YAML 锚点）
+# 预期错误：YAML 语法错误，展示具体文件和解析原因
+# ============================================================
+- baseInfo:
+    api_name: 用户查询
+    url: /dar/user/queryUser
+    method: POST
+    header:
+      Content-Type: application/x-www-form-urlencoded;charset=UTF-8
+  testCase:
+    - case_name: 查询用户
+      data: *undefinedAlias
+      validation:
+        - contains: { 'msg_code': 200 }

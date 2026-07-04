@@ -1,0 +1,16 @@
+# ============================================================
+# 错误示例 5：method 写成 PSOT（不符合 HTTP 方法白名单）
+# 预期错误：Schema 校验拦截，提示 method 不合法
+# ============================================================
+- baseInfo:
+    api_name: 用户查询
+    url: /dar/user/queryUser
+    method: PSOT
+    header:
+      Content-Type: application/x-www-form-urlencoded;charset=UTF-8
+  testCase:
+    - case_name: 查询用户
+      data:
+        user_id: 123
+      validation:
+        - contains: { 'msg_code': 200 }

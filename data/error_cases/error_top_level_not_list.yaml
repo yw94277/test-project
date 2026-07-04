@@ -1,0 +1,16 @@
+# ============================================================
+# 错误示例 3：顶层不是列表（缺少 '- ' 前缀）
+# 预期错误：YAML 文件顶层必须是列表格式
+# ============================================================
+baseInfo:
+  api_name: 用户查询
+  url: /dar/user/queryUser
+  method: POST
+  header:
+    Content-Type: application/x-www-form-urlencoded;charset=UTF-8
+testCase:
+  - case_name: 查询用户
+    data:
+      user_id: 123
+    validation:
+      - contains: { 'msg_code': 200 }

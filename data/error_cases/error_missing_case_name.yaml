@@ -1,0 +1,13 @@
+# ============================================================
+# 错误示例 2：testCase 中缺少必填字段 case_name 和 validation
+# 预期错误：testCase 列表项缺少 case_name 和 validation
+# ============================================================
+- baseInfo:
+    api_name: 用户查询
+    url: /dar/user/queryUser
+    method: POST
+    header:
+      Content-Type: application/x-www-form-urlencoded;charset=UTF-8
+  testCase:
+    - data:
+        user_id: 123456789
