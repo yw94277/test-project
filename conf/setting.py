@@ -9,8 +9,23 @@ sys.path.append(DIR_BASE)
 LOG_LEVEL = logging.DEBUG  # 文件
 STREAM_LOG_LEVEL = logging.DEBUG  # 控制台
 
-# 接口超时时间，单位/s
+# 接口超时时间，单位/s（旧值，保留兼容）
 API_TIMEOUT = 60
+
+# 新请求层默认超时（HttpClient 使用）
+REQUEST_TIMEOUT = 10
+
+# 响应 body 日志最大长度（字符），超出部分截断
+MAX_BODY_LOG_LENGTH = 2000
+
+# 日志脱敏字段名（不区分大小写，匹配子串）
+SENSITIVE_KEYS = [
+    "token", "access_token", "refresh_token",
+    "authorization",
+    "password", "passwd",
+    "secret",
+    "cookie", "set-cookie",
+]
 
 # excel文件的sheet页，默认读取第一个sheet页的数据，int类型，第一个sheet为0，以此类推0.....9
 SHEET_ID = 0
