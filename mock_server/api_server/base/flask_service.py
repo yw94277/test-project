@@ -1783,6 +1783,76 @@ def create_insert_accident():
         return jsonify({'message': '缺少必填参数', 'code': 40000})
 
 
+# ═══════════════════════════════════════════════════
+# Mock 异常场景路由（统一 /mock/* 前缀）
+# ═══════════════════════════════════════════════════
+
+@api.route('/mock/server-error', methods=['get'])
+def mock_server_error():
+    """返回 500 服务端异常"""
+    return jsonify({"code": 500, "msg": "internal server error"}), 500
+
+
+@api.route('/mock/bad-gateway', methods=['get'])
+def mock_bad_gateway():
+    """返回 502 网关异常"""
+    return jsonify({"code": 502, "msg": "bad gateway"}), 502
+
+
+@api.route('/mock/token-expired', methods=['get'])
+def mock_token_expired():
+    """返回 401 token 过期"""
+    return jsonify({"code": 401, "msg": "token expired"}), 401
+
+
+@api.route('/mock/too-many-requests', methods=['get'])
+def mock_too_many_requests():
+    """返回 429 请求过于频繁"""
+    return jsonify({"code": 429, "msg": "too many requests"}), 429
+
+
+@api.route('/mock/timeout', methods=['get'])
+def mock_timeout():
+    """模拟超时：sleep 15s，触发客户端 timeout（手动验证）"""
+    time.sleep(15)
+    return jsonify({"code": 0, "msg": "ok"})
+
+
+@api.route('/mock/slow-response', methods=['get'])
+def mock_slow_response():
+    """模拟慢响应：sleep 3s 后返回，用于验证 response_time_lt 断言"""
+    time.sleep(3)
+    return jsonify({"code": 0, "msg": "slow but ok"})
+
+
+@api.route('/mock/empty', methods=['get'])
+def mock_empty():
+    """返回空响应，Content-Type: text/plain"""
+    response = make_response("")
+    response.headers['Content-Type'] = 'text/plain'
+    return response
+
+
+@api.route('/mock/non-json', methods=['get'])
+def mock_non_json():
+    """返回 HTML 格式非 JSON 响应（手动验证 JSON 解析失败场景）"""
+    html = "<html><body><h1>503 Service Unavailable</h1><p>server error</p></body></html>"
+    response = make_response(html, 503)
+    response.headers['Content-Type'] = 'text/html'
+    return response
+
+
+@api.route('/mock/param-error', methods=['post'])
+def mock_param_error():
+    """有 goodsId → 200，无 → 400"""
+    data = request.get_json(silent=True) or {}
+    goods_id = data.get('goodsId')
+    if goods_id:
+        return jsonify({"code": 0, "msg": "success"})
+    else:
+        return jsonify({"code": 400, "msg": "goodsId is required"}), 400
+
+
 if __name__ == '__main__':
     # debug=True，改代码后不用重启，会自动重启
     api.run(host='127.0.0.1', port=8787, debug=True)

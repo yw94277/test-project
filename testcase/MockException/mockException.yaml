@@ -1,0 +1,92 @@
+# ═══════════════════════════════════════════════════
+# Mock 异常场景 — 默认回归用例（全部可通过）
+# ═══════════════════════════════════════════════════
+
+# ── 1. token 失效（401）──
+- baseInfo:
+    api_name: token失效
+    url: /mock/token-expired
+    method: get
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: token过期返回401
+      validation:
+        - status_code: 401
+        - eq: { "$.code": 401 }
+        - contains: { "$.msg": "token expired" }
+
+# ── 2. 服务端异常（500）──
+- baseInfo:
+    api_name: 服务端异常
+    url: /mock/server-error
+    method: get
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 服务端500异常
+      validation:
+        - status_code: 500
+        - eq: { "$.code": 500 }
+
+# ── 3. 网关异常（502）──
+- baseInfo:
+    api_name: 网关异常
+    url: /mock/bad-gateway
+    method: get
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 网关502异常
+      validation:
+        - status_code: 502
+        - eq: { "$.code": 502 }
+
+# ── 4. 请求频繁（429）──
+- baseInfo:
+    api_name: 请求频繁
+    url: /mock/too-many-requests
+    method: get
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 过于频繁429
+      validation:
+        - status_code: 429
+        - contains: { "$.msg": "too many requests" }
+
+# ── 5. 参数错误（400 + 200）──
+- baseInfo:
+    api_name: 参数错误
+    url: /mock/param-error
+    method: post
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 缺少必填参数goodsId返回400
+      json:
+        otherField: test
+      validation:
+        - status_code: 400
+        - eq: { "$.code": 400 }
+        - contains: { "$.msg": "goodsId is required" }
+    - case_name: 携带goodsId返回200
+      json:
+        goodsId: "12345"
+      validation:
+        - status_code: 200
+        - eq: { "$.code": 0 }
+        - eq: { "$.msg": "success" }
+
+# ── 6. 慢响应（通过）──
+- baseInfo:
+    api_name: 慢响应
+    url: /mock/slow-response
+    method: get
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 慢响应3秒仍通过
+      validation:
+        - status_code: 200
+        - response_time_lt: 5000

@@ -1,0 +1,28 @@
+# ═══════════════════════════════════════════════════
+# Mock 手动验证场景（默认 skip，不参与回归）
+# 使用方式：取消 test_mock_exception.py 中的 @pytest.mark.skip 后运行
+# ═══════════════════════════════════════════════════
+
+# ── 超时场景（触发 HttpClientTimeoutError）──
+- baseInfo:
+    api_name: 超时
+    url: /mock/timeout
+    method: get
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 超时15秒触发客户端timeout
+      validation:
+        - status_code: 200
+
+# ── 非 JSON 响应（触发 JSONDecodeError）──
+- baseInfo:
+    api_name: 非JSON响应
+    url: /mock/non-json
+    method: get
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 非JSON响应验证Allure附件
+      validation:
+        - status_code: 503
