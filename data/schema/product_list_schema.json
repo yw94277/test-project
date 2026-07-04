@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["msg_code", "msg", "data"],
+  "properties": {
+    "msg_code": { "type": "integer" },
+    "msg": { "type": "string" },
+    "data": {
+      "type": "object",
+      "required": ["goodsList"],
+      "properties": {
+        "goodsList": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["goodsId", "goodsName", "price"],
+            "properties": {
+              "goodsId": { "type": "integer" },
+              "goodsName": { "type": "string" },
+              "price": { "type": "number" }
+            }
+          }
+        },
+        "total": { "type": "integer" }
+      }
+    }
+  }
+}
