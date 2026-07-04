@@ -1,6 +1,7 @@
 import ast
 import json
 import re
+import traceback
 from json.decoder import JSONDecodeError
 
 import allure
@@ -8,6 +9,7 @@ import jsonpath
 
 from common.assertions import Assertions
 from common.debugtalk import DebugTalk, ALLOWED_FUNCTIONS
+from common.http_client import HttpClientError
 from common.readyaml import get_testcase_yaml, ReadYamlData
 from common.recordlog import logs
 from common.sendrequest import SendRequest
@@ -75,33 +77,37 @@ class RequestBase:
         业务场景测试入口：一次性获取 baseInfo，遍历 testCase 列表
         :param case_info: dict，包含 baseInfo 和 testCase 列表
         """
-        import traceback
+        from common.allure_helper import attach_json, attach_text, attach_response, attach_request
+
         params_type = ['params', 'data', 'json']
         cookie = None
         try:
             base_url = EnvironmentManager.get_current().api_host
             url = base_url + case_info["baseInfo"]["url"]
-            allure.attach(url, f'接口地址：{url}')
             api_name = case_info["baseInfo"]["api_name"]
-            allure.attach(api_name, f'接口名：{api_name}')
             method = case_info["baseInfo"]["method"]
-            allure.attach(method, f'请求方法：{method}')
             header = self.replace_load(case_info["baseInfo"]["header"])
-            allure.attach(str(header), '请求头信息', allure.attachment_type.TEXT)
             try:
                 cookie_str = self.replace_load(case_info["baseInfo"].get("cookies", ""))
                 cookie = ast.literal_eval(cookie_str) if isinstance(cookie_str, str) else cookie_str
-                allure.attach(str(cookie), 'Cookie', allure.attachment_type.TEXT)
             except (KeyError, ValueError, SyntaxError):
                 pass
+
+            # [Step 1] 接口基础信息
+            with allure.step("接口基础信息"):
+                attach_json("base_info", case_info["baseInfo"])
+
             for tc in case_info["testCase"]:
+                test_case_for_allure = dict(tc)  # 保存原始 testCase
                 case_name = tc.pop("case_name")
-                allure.attach(case_name, f'测试用例名称：{case_name}', allure.attachment_type.TEXT)
+
+                # [Step 2] 测试用例信息
+                with allure.step("测试用例信息"):
+                    attach_json("test_case", test_case_for_allure)
+
                 val = self.replace_load(tc.get('validation'))
                 tc['validation'] = val
                 validation = ast.literal_eval(tc.pop('validation'))
-                allure_validation = str([str(list(i.values())) for i in validation])
-                allure.attach(allure_validation, "预期结果", allure.attachment_type.TEXT)
                 extract = tc.pop('extract', None)
                 extract_lst = tc.pop('extract_list', None)
                 for key, value in tc.items():
@@ -111,28 +117,66 @@ class RequestBase:
                 file, files = tc.pop("files", None), None
                 if file is not None:
                     for fk, fv in file.items():
-                        allure.attach(json.dumps(file), '导入文件')
                         files = {fk: open(fv, 'rb')}
-                res = self.run.run_main(name=api_name, url=url, case_name=case_name,
-                                        header=header, cookies=cookie, method=method,
-                                        file=files, **tc)
-                res_text = res.text
-                allure.attach(res_text, '接口响应信息', allure.attachment_type.TEXT)
-                status_code = res.status_code
-                allure.attach(self.allure_attach_response(res.json()), '接口响应信息', allure.attachment_type.TEXT)
-                try:
-                    res_json = json.loads(res_text)
+
+                # [Step 3] 发送接口请求
+                with allure.step("发送接口请求"):
+                    attach_request(
+                        "request_info", method, url,
+                        headers=header, cookies=cookie,
+                        data=tc.get('data'),
+                        json_data=tc.get('json'),
+                        params=tc.get('params'),
+                    )
+                    try:
+                        res = self.run.run_main(name=api_name, url=url, case_name=case_name,
+                                                header=header, cookies=cookie, method=method,
+                                                file=files, **tc)
+                    except HttpClientError as e:
+                        attach_text("request_error", str(e))
+                        raise
+
+                # [Step 4] 响应结果
+                with allure.step("响应结果"):
+                    attach_response(res)
+                    try:
+                        res_json = json.loads(res.text)
+                    except JSONDecodeError as js:
+                        attach_text("json_decode_error", str(js))
+                        attach_text("response_body_preview",
+                                    res.text[:500] if res.text else "(空)")
+                        raise js
+
+                # [Step 5] 提取接口关联数据
+                with allure.step("提取接口关联数据"):
+                    extract_results = {}
                     if extract is not None:
-                        self.extract_data(extract, res_text)
+                        results = self.extract_data(extract, res.text)
+                        if results:
+                            extract_results.update(results)
                     if extract_lst is not None:
-                        self.extract_data_list(extract_lst, res_text)
-                    self.asserts.assert_result(validation, res_json, status_code)
-                except JSONDecodeError as js:
-                    logs.error("系统异常或接口未请求！")
-                    raise js
-                except Exception as e:
-                    logs.error(str(traceback.format_exc()))
-                    raise e
+                        results = self.extract_data_list(extract_lst, res.text)
+                        if results:
+                            extract_results.update(results)
+                    if extract_results:
+                        attach_json("extract_result", extract_results)
+                    else:
+                        attach_text("extract_result", "无提取变量")
+
+                # [Step 6] 执行断言
+                with allure.step("执行断言"):
+                    attach_json("validation_rules", validation)
+                    try:
+                        self.asserts.assert_result(
+                            validation, res_json, res.status_code,
+                            response=res,
+                            api_name=api_name,
+                            case_name=case_name
+                        )
+                    except AssertionError as e:
+                        attach_text("assertion_error", str(e))
+                        raise
+
         except Exception as e:
             logs.error(e)
             raise e
@@ -144,17 +188,17 @@ class RequestBase:
         :param test_case: yaml文件里面的testCase
         :return:
         """
+        from common.allure_helper import attach_json, attach_text, attach_response, attach_request
+
+        test_case_for_allure = dict(test_case)  # 保存原始 test_case 用于 Allure
+
         try:
             params_type = ['data', 'json', 'params']
             url_host = EnvironmentManager.get_current().api_host
             api_name = base_info['api_name']
-            allure.attach(api_name, f'接口名称：{api_name}', allure.attachment_type.TEXT)
             url = url_host + base_info['url']
-            allure.attach(api_name, f'接口地址：{url}', allure.attachment_type.TEXT)
             method = base_info['method']
-            allure.attach(api_name, f'请求方法：{method}', allure.attachment_type.TEXT)
             header = self.replace_load(base_info['header'])
-            allure.attach(api_name, f'请求头：{header}', allure.attachment_type.TEXT)
             # 处理cookie（使用 ast.literal_eval 替代 eval，安全解析 Python 字面量）
             cookie = None
             if base_info.get('cookies') is not None:
@@ -164,8 +208,17 @@ class RequestBase:
                 except (ValueError, SyntaxError):
                     logs.error(f'Cookie 解析失败，格式不正确: {cookie_str}')
                     raise
+
+            # [Step 1] 接口基础信息
+            with allure.step("接口基础信息"):
+                attach_json("base_info", base_info)
+
             case_name = test_case.pop('case_name')
-            allure.attach(api_name, f'测试用例名称：{case_name}', allure.attachment_type.TEXT)
+
+            # [Step 2] 测试用例信息
+            with allure.step("测试用例信息"):
+                attach_json("test_case", test_case_for_allure)
+
             # 处理断言（使用 ast.literal_eval 替代 eval，安全解析 Python 字面量）
             val = self.replace_load(test_case.get('validation'))
             test_case['validation'] = val
@@ -182,28 +235,64 @@ class RequestBase:
             file, files = test_case.pop('files', None), None
             if file is not None:
                 for fk, fv in file.items():
-                    allure.attach(json.dumps(file), '导入文件')
                     files = {fk: open(fv, mode='rb')}
 
-            res = self.run.run_main(name=api_name, url=url, case_name=case_name, header=header, method=method,
-                                    file=files, cookies=cookie, **test_case)
-            status_code = res.status_code
-            allure.attach(self.allure_attach_response(res.json()), '接口响应信息', allure.attachment_type.TEXT)
+            # [Step 3] 发送接口请求
+            with allure.step("发送接口请求"):
+                attach_request(
+                    "request_info", method, url,
+                    headers=header, cookies=cookie,
+                    data=test_case.get('data'),
+                    json_data=test_case.get('json'),
+                    params=test_case.get('params'),
+                )
+                try:
+                    res = self.run.run_main(name=api_name, url=url, case_name=case_name, header=header, method=method,
+                                            file=files, cookies=cookie, **test_case)
+                except HttpClientError as e:
+                    attach_text("request_error", str(e))
+                    raise
 
-            try:
-                res_json = json.loads(res.text)  # 把json格式转换成字典字典
+            # [Step 4] 响应结果
+            with allure.step("响应结果"):
+                attach_response(res)
+                try:
+                    res_json = json.loads(res.text)  # 把json格式转换成字典字典
+                except JSONDecodeError as js:
+                    attach_text("json_decode_error", str(js))
+                    attach_text("response_body_preview",
+                                res.text[:500] if res.text else "(空)")
+                    raise js
+
+            # [Step 5] 提取接口关联数据
+            with allure.step("提取接口关联数据"):
+                extract_results = {}
                 if extract is not None:
-                    self.extract_data(extract, res.text)
+                    results = self.extract_data(extract, res.text)
+                    if results:
+                        extract_results.update(results)
                 if extract_list is not None:
-                    self.extract_data_list(extract_list, res.text)
-                # 处理断言
-                self.asserts.assert_result(validation, res_json, status_code)
-            except JSONDecodeError as js:
-                logs.error('系统异常或接口未请求！')
-                raise js
-            except Exception as e:
-                logs.error(e)
-                raise e
+                    results = self.extract_data_list(extract_list, res.text)
+                    if results:
+                        extract_results.update(results)
+                if extract_results:
+                    attach_json("extract_result", extract_results)
+                else:
+                    attach_text("extract_result", "无提取变量")
+
+            # [Step 6] 执行断言
+            with allure.step("执行断言"):
+                attach_json("validation_rules", validation)
+                try:
+                    self.asserts.assert_result(
+                        validation, res_json, res.status_code,
+                        response=res,
+                        api_name=api_name,
+                        case_name=case_name
+                    )
+                except AssertionError as e:
+                    attach_text("assertion_error", str(e))
+                    raise
 
         except Exception as e:
             raise e
@@ -221,8 +310,9 @@ class RequestBase:
         提取接口的返回值，支持正则表达式和json提取器
         :param testcase_extarct: testcase文件yaml中的extract值
         :param response: 接口的实际返回值
-        :return:
+        :return: dict，本次提取到的所有 {key: value}
         """
+        results = {}
         try:
             pattern_lst = ['(.*?)', '(.+?)', r'(\d)', r'(\d*)']
             for key, value in testcase_extarct.items():
@@ -236,6 +326,7 @@ class RequestBase:
                         else:
                             extract_data = {key: ext_lst.group(1)}
                         self.read.write_yaml_data(extract_data)
+                        results.update(extract_data)
                 # 处理json提取参数
                 if '$' in value:
                     ext_json = jsonpath.jsonpath(json.loads(response), value)[0]
@@ -245,16 +336,19 @@ class RequestBase:
                     else:
                         extarct_data = {key: '未提取到数据，请检查接口返回值是否为空！'}
                     self.read.write_yaml_data(extarct_data)
+                    results.update(extarct_data)
         except Exception as e:
             logs.error(e)
+        return results
 
     def extract_data_list(self, testcase_extract_list, response):
         """
         提取多个参数，支持正则表达式和json提取，提取结果以列表形式返回
         :param testcase_extract_list: yaml文件中的extract_list信息
         :param response: 接口的实际返回值,str类型
-        :return:
+        :return: dict，本次提取到的所有 {key: value}
         """
+        results = {}
         try:
             for key, value in testcase_extract_list.items():
                 if "(.+?)" in value or "(.*?)" in value:
@@ -263,6 +357,7 @@ class RequestBase:
                         extract_date = {key: ext_list}
                         logs.info('正则提取到的参数：%s' % extract_date)
                         self.read.write_yaml_data(extract_date)
+                        results.update(extract_date)
                 if "$" in value:
                     # 增加提取判断，有些返回结果为空提取不到，给一个默认值
                     ext_json = jsonpath.jsonpath(json.loads(response), value)
@@ -272,8 +367,10 @@ class RequestBase:
                         extract_date = {key: "未提取到数据，该接口返回结果可能为空"}
                     logs.info('json提取到参数：%s' % extract_date)
                     self.read.write_yaml_data(extract_date)
+                    results.update(extract_date)
         except (jsonpath.JSONPathError, JSONDecodeError, re.error, KeyError, TypeError, AttributeError) as e:
             logs.error(f'接口返回值提取异常: {e}，请检查yaml文件extract_list表达式是否正确！')
+        return results
 
 
 if __name__ == '__main__':
